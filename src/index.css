@@ -369,20 +369,6 @@ body {
   }
 }
 
-.photo-upload-btn {
-  opacity: 0.92;
-  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
-}
-
-@media (hover: hover) {
-  .photo-slot .photo-upload-btn {
-    opacity: 0;
-  }
-  .photo-slot:hover .photo-upload-btn {
-    opacity: 1;
-  }
-}
-
 #toast-box {
   transform: translate3d(-50%, 90px, 0);
   opacity: 0;

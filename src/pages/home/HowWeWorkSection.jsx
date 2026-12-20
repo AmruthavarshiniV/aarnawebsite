@@ -14,54 +14,54 @@ import ScrollInkThread from '../../components/motion/ScrollInkThread';
 
 const BEATS = [
   {
-    id: 'spark',
+    id: 'problem',
     num: '01',
-    label: 'Spark',
+    label: 'Problem',
     color: '#E03E2D',
     tintClass: 'text-vermilion',
     bgClass: 'bg-vermilion',
     borderClass: 'border-vermilion/35',
     badgeClass: 'bg-vermilion/10 text-vermilion border-vermilion/25',
-    title: 'Raw ideas, straight from campus.',
-    bodyStart: 'Every Friday build starts on ',
-    highlight: 'cotton paper',
-    bodyEnd: ' — sketches, scripts, rough UI frames, and wild pitches with zero corporate filters.',
-    note: 'sketched at 2 AM',
-    tags: ['Sketches', 'Scripts', 'Pitches'],
+    title: 'We take on real problems worth solving.',
+    bodyStart: 'As an entrepreneurial freelancing club, founders, startups, and brands bring us ',
+    highlight: 'real problems',
+    bodyEnd: ' — from product bottlenecks and missing brand identities to campaigns that need traction.',
+    note: 'client briefs land',
+    tags: ['Client Briefs', 'Discovery', 'Strategy'],
     stationAt: 0.14,
   },
   {
-    id: 'craft',
+    id: 'solve',
     num: '02',
-    label: 'Craft',
+    label: 'Solve',
     color: '#1B49A8',
     tintClass: 'text-cobalt',
     bgClass: 'bg-cobalt',
     borderClass: 'border-cobalt/35',
     badgeClass: 'bg-cobalt/10 text-cobalt border-cobalt/25',
-    title: 'Eight wings building as one studio.',
-    bodyStart: 'Design, Production, Technical, SMP, Marketing, Documentation, Hospitality, and Core work as ',
-    highlight: 'one studio',
-    bodyEnd: ' — shipping together like a real creative agency.',
-    note: '8 wings arguing nicely',
-    tags: ['Design', 'Tech', 'Film', 'SMP'],
+    title: 'Eight wings collaborate to build the solution.',
+    bodyStart: 'Design, Technical, Production, SMP, Marketing, Documentation, Hospitality, and Core work as ',
+    highlight: 'one agency',
+    bodyEnd: ' — turning complex client challenges into sharp products, brand systems, and code.',
+    note: '8 wings solving fast',
+    tags: ['Design', 'Engineering', 'Media', 'Growth'],
     stationAt: 0.5,
   },
   {
-    id: 'ship',
+    id: 'profit',
     num: '03',
-    label: 'Ship',
+    label: 'Profit',
     color: '#D4962A',
     tintClass: 'text-ochre',
     bgClass: 'bg-ochre',
     borderClass: 'border-ochre/40',
     badgeClass: 'bg-ochre/12 text-[#9E6C13] border-ochre/30',
-    title: 'Portfolio-ready work that actually launches.',
-    bodyStart: 'We turn late-night sprints into portfolio-ready work that ',
-    highlight: 'actually launches',
-    bodyEnd: ' — websites, brand systems, short films, and campus summits.',
-    note: 'finally shipped',
-    tags: ['Websites', 'Brand Systems', 'Summits'],
+    title: 'Deliver real value and turn passion into profit.',
+    bodyStart: 'Every shipped deliverable creates measurable results for clients and ',
+    highlight: 'real profits',
+    bodyEnd: ' for student creators — building paid experience, strong portfolios, and campus entrepreneurship.',
+    note: 'value shipped & earned',
+    tags: ['Paid Projects', 'Client Impact', 'Portfolios'],
     stationAt: 0.86,
   },
 ];
@@ -464,10 +464,10 @@ export default function HowWeWorkSection() {
               style={{ y: roughInkY, opacity: roughInkOpacity }}
               className="block will-change-transform"
             >
-              From rough ink to
+              Real problems to
             </motion.span>
 
-            {/* Layered outline → scroll-wiped solid ink fill + lime highlighter at Ship! */}
+            {/* Layered outline → scroll-wiped solid ink fill + lime highlighter at Profit! */}
             <span className="relative inline-block font-serif italic font-normal text-[1.12em] tracking-[-0.015em] mt-0.5 pr-1">
               <motion.span
                 aria-hidden="true"
@@ -482,13 +482,13 @@ export default function HowWeWorkSection() {
                 }}
                 className="relative z-10 opacity-45"
               >
-                real impact.
+                real profits.
               </span>
               <motion.span
                 style={{ clipPath: impactFillClip }}
                 className="absolute inset-0 z-10 text-ink pr-1"
               >
-                real impact.
+                real profits.
               </motion.span>
             </span>
           </h2>

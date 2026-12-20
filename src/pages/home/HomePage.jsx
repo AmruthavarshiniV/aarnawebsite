@@ -9,9 +9,12 @@ import {
 import {
   AARNA_VBIT_URL,
   ARCHIVE_PHOTOS,
+  HERO_PHOTOS,
   JOURNEY_PHOTOS,
   VBIT_CAMPUS_PHOTO,
+  VBIT_OFFICIAL_URL,
 } from '../../data/homePhotos';
+import AchievementsSection from './AchievementsSection';
 import CampusMapSection from './CampusMapSection';
 import HowWeWorkSection from './HowWeWorkSection';
 import PassionDeckSection from './PassionDeckSection';
@@ -24,14 +27,15 @@ const HERO_CARDS_LEFT = [
     note: 'first build sprint. still proud!',
     wingId: 'core',
     wingLabel: 'Core Team',
-    defaultImg:
-      'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=640&q=80',
-    aspect: 'aspect-[4/5]',
+    defaultImg: HERO_PHOTOS['hero-card-1'].src,
+    fallback: HERO_PHOTOS['hero-card-1'].fallback,
+    alt: HERO_PHOTOS['hero-card-1'].alt,
+    aspect: HERO_PHOTOS['hero-card-1'].aspect,
     restRotate: -6,
     burstFrom: { x: 320, y: 175, rotate: -18, scale: 0.28 },
     scrollTo: { x: -58, y: -135, rotate: -9 },
-    posClass: 'top-2 left-2 xl:left-6 w-[148px] lg:w-[160px] xl:w-[196px]',
-    noteClass: 'top-6 left-[176px] xl:left-[236px]',
+    posClass: 'top-3 left-4 xl:left-6 w-[158px] lg:w-[170px] xl:w-[206px]',
+    noteClass: 'top-5 left-[226px] xl:left-[238px]',
     arrowFlip: false,
     delay: 0.22,
   },
@@ -40,14 +44,15 @@ const HERO_CARDS_LEFT = [
     note: 'Friday coworking with the crew',
     wingId: 'design',
     wingLabel: 'Design Team',
-    defaultImg:
-      'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=640&q=80',
-    aspect: 'aspect-[4/3]',
+    defaultImg: HERO_PHOTOS['hero-card-2'].src,
+    fallback: HERO_PHOTOS['hero-card-2'].fallback,
+    alt: HERO_PHOTOS['hero-card-2'].alt,
+    aspect: HERO_PHOTOS['hero-card-2'].aspect,
     restRotate: 4,
     burstFrom: { x: 280, y: 18, rotate: 16, scale: 0.24 },
     scrollTo: { x: -42, y: -88, rotate: 7 },
-    posClass: 'top-[36%] left-8 xl:left-20 w-[140px] lg:w-[152px] xl:w-[184px]',
-    noteClass: 'top-[60%] left-[128px] xl:left-[208px]',
+    posClass: 'top-[37%] left-6 xl:left-16 w-[150px] lg:w-[164px] xl:w-[194px]',
+    noteClass: 'top-[58%] left-[170px] xl:left-[238px]',
     arrowFlip: false,
     delay: 0.3,
   },
@@ -56,14 +61,15 @@ const HERO_CARDS_LEFT = [
     note: 'came with an idea, left with a film',
     wingId: 'production',
     wingLabel: 'Production Team',
-    defaultImg:
-      'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=640&q=80',
-    aspect: 'aspect-[4/3]',
+    defaultImg: HERO_PHOTOS['hero-card-3'].src,
+    fallback: HERO_PHOTOS['hero-card-3'].fallback,
+    alt: HERO_PHOTOS['hero-card-3'].alt,
+    aspect: HERO_PHOTOS['hero-card-3'].aspect,
     restRotate: -3.5,
     burstFrom: { x: 310, y: -165, rotate: -15, scale: 0.28 },
     scrollTo: { x: -64, y: -48, rotate: -8 },
-    posClass: 'bottom-6 left-2 xl:left-8 w-[148px] lg:w-[160px] xl:w-[194px]',
-    noteClass: 'bottom-10 left-[174px] xl:left-[228px]',
+    posClass: 'bottom-6 left-4 xl:left-8 w-[158px] lg:w-[170px] xl:w-[206px]',
+    noteClass: 'bottom-10 left-[184px] xl:left-[238px]',
     arrowFlip: true,
     delay: 0.38,
   },
@@ -76,14 +82,15 @@ const HERO_CARDS_RIGHT = [
     wingId: 'events',
     wingLabel: 'Events',
     isRoute: true,
-    defaultImg:
-      'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=640&q=80',
-    aspect: 'aspect-[4/3]',
-    restRotate: 6,
+    defaultImg: HERO_PHOTOS['hero-card-4'].src,
+    fallback: HERO_PHOTOS['hero-card-4'].fallback,
+    alt: HERO_PHOTOS['hero-card-4'].alt,
+    aspect: HERO_PHOTOS['hero-card-4'].aspect,
+    restRotate: 5.5,
     burstFrom: { x: -320, y: 175, rotate: 18, scale: 0.28 },
     scrollTo: { x: 58, y: -135, rotate: 9 },
-    posClass: 'top-2 right-2 xl:right-6 w-[150px] lg:w-[164px] xl:w-[200px]',
-    noteClass: 'top-5 right-[180px] xl:right-[236px] text-right',
+    posClass: 'top-3 right-5 xl:right-6 w-[110px] lg:w-[116px] xl:w-[136px]',
+    noteClass: 'top-5 right-[142px] xl:right-[172px] text-right',
     arrowFlip: false,
     delay: 0.25,
   },
@@ -92,14 +99,15 @@ const HERO_CARDS_RIGHT = [
     note: 'creating on our own terms',
     wingId: 'smp',
     wingLabel: 'SMP Team',
-    defaultImg:
-      'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=640&q=80',
-    aspect: 'aspect-[4/4]',
+    defaultImg: HERO_PHOTOS['hero-card-5'].src,
+    fallback: HERO_PHOTOS['hero-card-5'].fallback,
+    alt: HERO_PHOTOS['hero-card-5'].alt,
+    aspect: HERO_PHOTOS['hero-card-5'].aspect,
     restRotate: -3.5,
     burstFrom: { x: -280, y: 18, rotate: -16, scale: 0.24 },
     scrollTo: { x: 42, y: -88, rotate: -7 },
-    posClass: 'top-[35%] right-7 xl:right-16 w-[134px] lg:w-[146px] xl:w-[174px]',
-    noteClass: 'top-[54%] right-[162px] xl:right-[218px] text-right',
+    posClass: 'top-[42%] right-6 xl:right-14 w-[154px] lg:w-[166px] xl:w-[194px]',
+    noteClass: 'top-[62%] right-[190px] xl:right-[236px] text-right',
     arrowFlip: false,
     delay: 0.33,
   },
@@ -109,14 +117,15 @@ const HERO_CARDS_RIGHT = [
     wingId: 'gallery',
     wingLabel: 'Gallery',
     isRoute: true,
-    defaultImg:
-      'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=640&q=80',
-    aspect: 'aspect-[4/5]',
+    defaultImg: HERO_PHOTOS['hero-card-6'].src,
+    fallback: HERO_PHOTOS['hero-card-6'].fallback,
+    alt: HERO_PHOTOS['hero-card-6'].alt,
+    aspect: HERO_PHOTOS['hero-card-6'].aspect,
     restRotate: 3.5,
     burstFrom: { x: -310, y: -165, rotate: 15, scale: 0.28 },
     scrollTo: { x: 64, y: -48, rotate: 8 },
-    posClass: 'bottom-4 right-2 xl:right-8 w-[144px] lg:w-[156px] xl:w-[184px]',
-    noteClass: 'bottom-10 right-[168px] xl:right-[218px] text-right',
+    posClass: 'bottom-4 right-4 xl:right-8 w-[156px] lg:w-[166px] xl:w-[198px]',
+    noteClass: 'bottom-10 right-[184px] xl:right-[232px] text-right',
     arrowFlip: true,
     delay: 0.41,
   },
@@ -140,33 +149,6 @@ const CLUB_IDENTITY_PILLARS = [
     dotClass: 'bg-emerald',
     title: 'Igniting financial independence.',
     body: 'Our vision is to ignite the spark of potential in students, empowering them to embark on a journey toward financial independence. We cultivate a thriving ecosystem of innovation and freelancing, nurturing a culture where creativity and ambition flourish across both technical and non-technical enthusiasts.',
-  },
-];
-
-const VBIT_HIGHLIGHT_CELLS = [
-  {
-    value: '02+',
-    label: 'Founder Collaborations',
-    note: 'Founders noticed VBIT & partnered directly with AARNA.',
-    colorClass: 'text-paper',
-  },
-  {
-    value: '₹30–50K',
-    label: 'Funding Secured',
-    note: 'Backed real student ideas & creative club initiatives.',
-    colorClass: 'text-ochre',
-  },
-  {
-    value: '08',
-    label: 'Active Creative Wings',
-    note: 'Core, Design, Tech, Production, SMP, Marketing & more.',
-    colorClass: 'text-vermilion',
-  },
-  {
-    value: '100%',
-    label: 'Student-Led Studio',
-    note: 'Built on campus at VBIT, Ghatkesar, Hyderabad.',
-    colorClass: 'text-emerald',
   },
 ];
 
@@ -250,7 +232,7 @@ function CurvedNote({ note, side = 'left', flip = false, scrollProgress, introRe
    1. Outer: scroll-linked radial drift & rotation
    2. Middle: burst-out-from-behind-the-quote refresh spring
    3. Inner: hover/tap straighten & lift */
-function BurstCollageCard({ card, src, onUpload, onOpen, scrollProgress, cursorX, cursorY, introReady = true }) {
+function BurstCollageCard({ card, src, onOpen, scrollProgress, cursorX, cursorY, introReady = true }) {
   const sX = useTransform(scrollProgress, [0, 1], [0, card.scrollTo.x]);
   const sY = useTransform(scrollProgress, [0, 1], [0, card.scrollTo.y]);
   const sRot = useTransform(scrollProgress, [0, 1], [0, card.scrollTo.rotate]);
@@ -314,27 +296,11 @@ function BurstCollageCard({ card, src, onUpload, onOpen, scrollProgress, cursorX
               <img
                 id={card.id}
                 src={src}
-                alt={card.note}
+                alt={card.alt || card.note}
                 draggable={false}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                onError={(e) => {
-                  e.currentTarget.style.opacity = '0';
-                }}
+                onError={handlePhotoFallback(card.fallback)}
               />
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onUpload(card.id);
-                }}
-                title={`Upload photo for ${card.wingLabel}`}
-                className="photo-upload-btn absolute bottom-2 right-2 w-7 h-7 rounded-full bg-ink/85 text-white flex items-center justify-center hover:bg-cobalt z-20"
-              >
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                  <circle cx="12" cy="13" r="4" />
-                </svg>
-              </button>
             </div>
           </motion.div>
         </motion.div>
@@ -343,7 +309,7 @@ function BurstCollageCard({ card, src, onUpload, onOpen, scrollProgress, cursorX
   );
 }
 
-function CollagePolaroid({ card, src, onUpload, onOpen, index = 0, introReady = true, className = '' }) {
+function CollagePolaroid({ card, src, onOpen, index = 0, introReady = true, className = '' }) {
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.38, y: 40, rotate: index % 2 === 0 ? -12 : 12 }}
@@ -375,27 +341,11 @@ function CollagePolaroid({ card, src, onUpload, onOpen, index = 0, introReady = 
         <img
           id={card.id}
           src={src}
-          alt={card.note}
+          alt={card.alt || card.note}
           draggable={false}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          onError={(e) => {
-            e.currentTarget.style.opacity = '0';
-          }}
+          onError={handlePhotoFallback(card.fallback)}
         />
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            onUpload(card.id);
-          }}
-          title={`Upload photo for ${card.wingLabel}`}
-          className="photo-upload-btn absolute bottom-2 right-2 w-7 h-7 rounded-full bg-ink/85 text-white flex items-center justify-center hover:bg-cobalt z-20"
-        >
-          <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-            <circle cx="12" cy="13" r="4" />
-          </svg>
-        </button>
       </div>
     </motion.div>
   );
@@ -479,7 +429,6 @@ function MarqueeStrip({ marqueeRef }) {
 export default function HomePage({
   introReady = true,
   photoOverrides,
-  onUploadRequest,
   onNavigate,
   onOpenApply,
   onJumpToTeamWing,
@@ -556,7 +505,6 @@ export default function HomePage({
   };
 
   const homePhoto1 = photoOverrides['home-photo-1'] || JOURNEY_PHOTOS.spark.src;
-  const homePhoto2 = photoOverrides['home-photo-2'] || '';
   const homePhoto3 = photoOverrides['home-photo-3'] || JOURNEY_PHOTOS.craft.src;
   const homePhoto5 = photoOverrides['home-photo-5'] || JOURNEY_PHOTOS.today.src;
 
@@ -582,7 +530,6 @@ export default function HomePage({
                 <BurstCollageCard
                   card={card}
                   src={photoOverrides[card.id] || card.defaultImg}
-                  onUpload={onUploadRequest}
                   onOpen={() => handleCardAction(card)}
                   scrollProgress={heroScroll}
                   cursorX={springPX}
@@ -606,7 +553,6 @@ export default function HomePage({
                 <BurstCollageCard
                   card={card}
                   src={photoOverrides[card.id] || card.defaultImg}
-                  onUpload={onUploadRequest}
                   onOpen={() => handleCardAction(card)}
                   scrollProgress={heroScroll}
                   cursorX={negSpringPX}
@@ -757,7 +703,6 @@ export default function HomePage({
                       <CollagePolaroid
                         card={{ ...card, restRotate: i % 2 === 0 ? -2.2 : 1.6 }}
                         src={photoOverrides[card.id] || card.defaultImg}
-                        onUpload={onUploadRequest}
                         onOpen={() => handleCardAction(card)}
                         index={i * 2}
                         introReady={introReady}
@@ -779,7 +724,6 @@ export default function HomePage({
                       <CollagePolaroid
                         card={{ ...card, restRotate: i % 2 === 0 ? 2.1 : -1.8 }}
                         src={photoOverrides[card.id] || card.defaultImg}
-                        onUpload={onUploadRequest}
                         onOpen={() => handleCardAction(card)}
                         index={i * 2 + 1}
                         introReady={introReady}
@@ -921,10 +865,8 @@ export default function HomePage({
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <PassionDeckSection
             homePhoto1={homePhoto1}
-            homePhoto2={homePhoto2}
             homePhoto3={homePhoto3}
             homePhoto5={homePhoto5}
-            onUploadRequest={onUploadRequest}
           />
 
           {/* Playful "Experiences, together." blushing button */}
@@ -977,6 +919,9 @@ export default function HomePage({
 
         {/* Diagonal Scroll-Velocity Marquee */}
         <MarqueeStrip marqueeRef={marqueeRef} />
+
+        {/* Achievements & Animated Impact Numbers */}
+        <AchievementsSection />
 
         {/* Gallery Teaser Strip */}
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -1087,7 +1032,7 @@ export default function HomePage({
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <motion.a
-                  href={AARNA_VBIT_URL}
+                  href={VBIT_OFFICIAL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ y: -3, scale: 1.02 }}
@@ -1095,17 +1040,9 @@ export default function HomePage({
                   transition={{ type: 'spring', stiffness: 360, damping: 22 }}
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-vermilion hover:bg-paper hover:text-ink text-white text-xs sm:text-sm font-semibold transition-colors shadow-[0_14px_30px_rgba(224,62,45,0.28)] whitespace-nowrap"
                 >
-                  <span>Know More About VBIT &amp; AARNA</span>
+                  <span>Visit VBIT Official Site</span>
                   <span aria-hidden="true">&#8599;</span>
                 </motion.a>
-                <button
-                  type="button"
-                  onClick={onOpenApply}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-paper text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  <span>Apply to Join</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </button>
               </div>
             </InkReveal>
 
@@ -1134,43 +1071,11 @@ export default function HomePage({
               </div>
             </InkReveal>
           </div>
-
-          {/* 4-Grid Cell Matrix — Founder Collaborations & ₹30–50K Backing */}
-          <InkReveal delay={0.12}>
-            <div
-              id="home-vbit-matrix"
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-white/12 rounded-2xl overflow-hidden bg-white/[0.015]"
-            >
-              {VBIT_HIGHLIGHT_CELLS.map((cell, idx) => (
-                <div
-                  key={cell.label}
-                  className={`p-6 sm:p-7 text-left hover:bg-white/[0.045] transition-colors ${
-                    idx < 2 ? 'border-b lg:border-b-0 border-white/12' : idx === 2 ? 'border-b sm:border-b-0 border-white/12' : ''
-                  } ${
-                    idx === 0 || idx === 2 ? 'sm:border-r border-white/12' : ''
-                  } ${
-                    idx === 1 ? 'lg:border-r border-white/12' : ''
-                  }`}
-                >
-                  <p className={`font-serif italic text-[42px] sm:text-[48px] leading-none tracking-[-0.02em] tabular-nums ${cell.colorClass}`}>
-                    {cell.value}
-                  </p>
-                  <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-paper/75 mt-4">
-                    {cell.label}
-                  </p>
-                  <p className="text-xs text-ink-dark-muted mt-1.5 leading-relaxed">
-                    {cell.note}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </InkReveal>
         </div>
       </div>
       {/* Instagram & LinkedIn Showcase */}
       <SocialCircleSection
         photoOverrides={photoOverrides}
-        onUploadRequest={onUploadRequest}
       />
 
       {/* Creative VBIT Campus Google Map — right before the AARNA. footer wordmark */}

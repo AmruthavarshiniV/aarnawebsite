@@ -218,7 +218,7 @@ function PostArtwork({ post, overrideSrc }) {
   );
 }
 
-function IgCard({ post, overrideSrc, onUpload, scrollProgress, isMobile = false, idx = 0 }) {
+function IgCard({ post, overrideSrc, scrollProgress, isMobile = false, idx = 0 }) {
   const scrollY = useTransform(scrollProgress, [0, 1], post.scrollRangeY);
   const scrollRot = useTransform(scrollProgress, [0, 1], post.scrollRotate);
   const mobileTilts = [-2.2, 2, 1.8, -2];
@@ -264,20 +264,6 @@ function IgCard({ post, overrideSrc, onUpload, scrollProgress, isMobile = false,
         {/* Square Poster / Uploaded IG Screenshot */}
         <div className="relative aspect-[4/4.35] overflow-hidden bg-black">
           <PostArtwork post={post} overrideSrc={overrideSrc} />
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onUpload(post.id);
-            }}
-            title={`Upload Instagram post for ${post.handle}`}
-            className="photo-upload-btn absolute bottom-1.5 right-1.5 sm:bottom-2 sm:right-2 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-ink/85 text-white flex items-center justify-center hover:bg-cobalt z-20"
-          >
-            <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-              <circle cx="12" cy="13" r="4" />
-            </svg>
-          </button>
         </div>
 
         {/* Dark Instagram Action Bar */}
@@ -314,7 +300,7 @@ function IgCard({ post, overrideSrc, onUpload, scrollProgress, isMobile = false,
   );
 }
 
-export default function SocialCircleSection({ photoOverrides, onUploadRequest }) {
+export default function SocialCircleSection({ photoOverrides }) {
   const sectionRef = useRef(null);
   const { scrollYProgress: rawScroll } = useScroll({
     target: sectionRef,
@@ -394,7 +380,6 @@ export default function SocialCircleSection({ photoOverrides, onUploadRequest })
               key={post.id}
               post={post}
               overrideSrc={photoOverrides[post.id] || ''}
-              onUpload={onUploadRequest}
               scrollProgress={smoothScroll}
             />
           ))}
@@ -414,7 +399,6 @@ export default function SocialCircleSection({ photoOverrides, onUploadRequest })
               <IgCard
                 post={IG_POSTS[0]}
                 overrideSrc={photoOverrides[IG_POSTS[0].id] || ''}
-                onUpload={onUploadRequest}
                 scrollProgress={smoothScroll}
                 isMobile
                 idx={0}
@@ -422,7 +406,6 @@ export default function SocialCircleSection({ photoOverrides, onUploadRequest })
               <IgCard
                 post={IG_POSTS[2]}
                 overrideSrc={photoOverrides[IG_POSTS[2].id] || ''}
-                onUpload={onUploadRequest}
                 scrollProgress={smoothScroll}
                 isMobile
                 idx={2}
@@ -436,7 +419,6 @@ export default function SocialCircleSection({ photoOverrides, onUploadRequest })
               <IgCard
                 post={IG_POSTS[1]}
                 overrideSrc={photoOverrides[IG_POSTS[1].id] || ''}
-                onUpload={onUploadRequest}
                 scrollProgress={smoothScroll}
                 isMobile
                 idx={1}
@@ -444,7 +426,6 @@ export default function SocialCircleSection({ photoOverrides, onUploadRequest })
               <IgCard
                 post={IG_POSTS[3]}
                 overrideSrc={photoOverrides[IG_POSTS[3].id] || ''}
-                onUpload={onUploadRequest}
                 scrollProgress={smoothScroll}
                 isMobile
                 idx={3}

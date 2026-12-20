@@ -340,7 +340,6 @@ export default function App() {
           <HomePage
             introReady={introReady}
             photoOverrides={photoOverrides}
-            onUploadRequest={handleUploadRequest}
             onNavigate={navigateTo}
             onOpenApply={() => setActiveModal({ type: 'apply' })}
             onJumpToTeamWing={jumpToTeamWing}

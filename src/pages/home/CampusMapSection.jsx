@@ -16,7 +16,6 @@ const CAMPUS_INFO = {
 export default function CampusMapSection() {
   const sectionRef = useRef(null);
   const [colorView, setColorView] = useState(false);
-  const [copied, setCopied] = useState(false);
 
   const { scrollYProgress: rawProgress } = useScroll({
     target: sectionRef,
@@ -33,16 +32,6 @@ export default function CampusMapSection() {
   const frameY = useTransform(smoothScroll, [0, 1], [34, -22]);
   const frameScale = useTransform(smoothScroll, [0, 0.45, 1], [0.95, 1, 0.99]);
   const ringRotate = useTransform(smoothScroll, [0, 1], [0, 95]);
-
-  const handleCopyCoords = async () => {
-    try {
-      await navigator.clipboard.writeText(CAMPUS_INFO.coordsRaw);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setCopied(false);
-    }
-  };
 
   return (
     <section
@@ -112,17 +101,6 @@ export default function CampusMapSection() {
               <span>Get Directions</span>
               <span aria-hidden="true">&#8599;</span>
             </motion.a>
-
-            <motion.button
-              type="button"
-              onClick={handleCopyCoords}
-              whileHover={{ y: -3, scale: 1.02 }}
-              whileTap={{ scale: 0.96 }}
-              transition={{ type: 'spring', stiffness: 360, damping: 22 }}
-              className="w-full sm:w-auto px-5 py-3.5 rounded-full bg-white text-ink border border-ink/15 hover:border-cobalt shadow-[0_8px_22px_rgba(14,14,16,0.05)] text-[13px] sm:text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
-            >
-              <span>{copied ? 'Coordinates Copied ✓' : 'Copy Coordinates'}</span>
-            </motion.button>
           </div>
         </InkReveal>
 

@@ -12,8 +12,51 @@
 // ============================================================================
 
 export const AARNA_VBIT_URL = 'https://vbithyd.ac.in/aarna/';
+export const VBIT_OFFICIAL_URL = 'https://vbithyd.ac.in/';
 export const DRIVE_FOLDER_URL =
   'https://drive.google.com/drive/folders/10LC4kOwvRylf1Je0m6V-Rnz1X37KlXvW';
+
+// ----------------------------------------------------------------------------
+// 0. Hero Collage 6-Frame Photos (sized to each image's natural aspect ratio)
+// ----------------------------------------------------------------------------
+export const HERO_PHOTOS = {
+  'hero-card-1': {
+    src: '/photos/hero/hero-sprint-room.jpg',
+    fallback: '/photos/aarna-team-2026.jpg',
+    alt: 'AARNA build sprint workshop with students collaborating on laptops',
+    aspect: 'aspect-[16/9]',
+  },
+  'hero-card-2': {
+    src: '/photos/hero/hero-design-studio.jpg',
+    fallback: '/photos/journey-craft.jpg',
+    alt: 'AARNA design team working on BharathCloud brand identity',
+    aspect: 'aspect-[16/9]',
+  },
+  'hero-card-3': {
+    src: '/photos/hero/hero-production-edit.jpg',
+    fallback: '/photos/journey-spark.jpg',
+    alt: 'AARNA production team editing a project timeline',
+    aspect: 'aspect-[16/9]',
+  },
+  'hero-card-4': {
+    src: '/photos/hero/hero-ishanya-podium.jpg',
+    fallback: '/photos/archive-04.jpg',
+    alt: 'Student speaker presenting at VBIT Ishanya 26 stage',
+    aspect: 'aspect-[435/755]',
+  },
+  'hero-card-5': {
+    src: '/photos/hero/hero-ishanya-keynote.jpg',
+    fallback: '/photos/vbit-campus.jpg',
+    alt: 'Keynote address at Ishanya 26 hosted by AARNA VBIT',
+    aspect: 'aspect-[2000/1414]',
+  },
+  'hero-card-6': {
+    src: '/photos/hero/hero-ishanya-craft.jpg',
+    fallback: '/photos/aarna-team-2026.jpg',
+    alt: 'AARNA creator editing motion graphics for Ishanya 26',
+    aspect: 'aspect-[2000/1414]',
+  },
+};
 
 // ----------------------------------------------------------------------------
 // 1. "The AARNA Journey" (5-Card Deck) photos — replace any file path here!
