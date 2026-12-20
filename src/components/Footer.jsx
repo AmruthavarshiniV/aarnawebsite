@@ -57,19 +57,27 @@ export default function Footer({ onNavigate, onOpenApply }) {
             onClick={onOpenApply}
             className="shrink-0 px-6 py-2.5 rounded-full bg-paper text-ink font-semibold text-xs sm:text-sm hover:bg-vermilion hover:text-white active:scale-95 transition-all cursor-pointer"
           >
-            Join ARRNA &rarr;
+            Join AARNA &rarr;
           </button>
         </div>
 
-        <div className="relative py-2 select-none overflow-hidden">
-          <motion.div
-            id="footer-arrna"
-            ref={wordmarkRef}
-            style={{ textShadow: dynamicShadow }}
-            className="font-sans font-extrabold uppercase text-[clamp(3.6rem,18vw,13.5rem)] leading-[0.86] tracking-[-0.06em] text-paper whitespace-nowrap will-change-transform"
-          >
-            ARRNA<span className="text-vermilion">.</span>
-          </motion.div>
+        <div className="relative py-2 select-none overflow-hidden flex items-center justify-center">
+          <div className="inline-flex items-center justify-center gap-3 sm:gap-5 md:gap-7 max-w-full">
+            <img
+              src="/aarna-logo.png"
+              alt="AARNA logo"
+              draggable={false}
+              className="w-[clamp(2.8rem,12vw,9.2rem)] h-[clamp(2.8rem,12vw,9.2rem)] object-contain shrink-0 drop-shadow-[0_10px_28px_rgba(224,62,45,0.28)]"
+            />
+            <motion.div
+              id="footer-aarna"
+              ref={wordmarkRef}
+              style={{ textShadow: dynamicShadow }}
+              className="font-sans font-extrabold uppercase text-[clamp(3rem,14.2vw,11.5rem)] leading-[0.86] tracking-[-0.06em] text-paper whitespace-nowrap will-change-transform"
+            >
+              AARNA<span className="text-vermilion">.</span>
+            </motion.div>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 text-xs sm:text-sm font-medium text-paper/75 pt-8">
@@ -100,8 +108,18 @@ export default function Footer({ onNavigate, onOpenApply }) {
           ))}
         </div>
 
-        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-paper/40 mt-8">
-          ARRNA College Creative Studio &copy; 2026 &mdash; Turning Passion into Profits
+        <p className="text-xs sm:text-sm text-paper/65 mt-6">
+          Facing an issue or bug? Reach our technical team at{' '}
+          <a
+            href="mailto:aarnatechnicalteam@gmail.com"
+            className="text-paper font-semibold underline decoration-white/30 underline-offset-4 hover:text-vermilion hover:decoration-vermilion transition-colors break-all"
+          >
+            aarnatechnicalteam@gmail.com
+          </a>
+        </p>
+
+        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-paper/40 mt-4">
+          AARNA College Creative Studio &copy; 2026 &mdash; Turning Passion into Profits
         </p>
       </div>
     </footer>
