@@ -301,6 +301,55 @@ body {
   will-change: transform;
 }
 
+/* Continuous autonomous dual filmstrip (Gallery page — works on ALL phones & desktop!) */
+@keyframes filmstripGlideLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes filmstripGlideRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.filmstrip-track-left {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: filmstripGlideLeft 32s linear infinite;
+}
+
+.filmstrip-track-right {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: filmstripGlideRight 36s linear infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .filmstrip-lane:hover .filmstrip-track-left,
+  .filmstrip-lane:hover .filmstrip-track-right {
+    animation-play-state: paused;
+  }
+}
+
+@media (max-width: 640px) {
+  .filmstrip-track-left {
+    animation-duration: 24s;
+  }
+  .filmstrip-track-right {
+    animation-duration: 28s;
+  }
+}
+
 .tap-ripple {
   position: fixed;
   pointer-events: none;

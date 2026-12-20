@@ -347,11 +347,8 @@ export default function App() {
           <PortfoliosPage
             activePortfolioFilter={activePortfolioFilter}
             setActivePortfolioFilter={setActivePortfolioFilter}
-            highlightedWingId={highlightedWingId}
-            onOpenMember={(wingId, pos) => setActiveModal({ type: 'member', wingId, pos })}
-            onInspectWing={(wingId) => setActiveModal({ type: 'wing', wingId })}
-            onJumpToTeamWing={jumpToTeamWing}
-            onNavigate={navigateTo}
+            onInspectIdea={(ideaId) => setActiveModal({ type: 'freelance', ideaId })}
+            onOpenConnect={(ideaId) => setActiveModal({ type: 'connect', ideaId })}
           />
         )}
 
@@ -360,7 +357,7 @@ export default function App() {
             galleryItems={galleryItems}
             onAddGalleryPhotoRequest={() => galleryAddInputRef.current?.click()}
             onOpenLightbox={(idx) => setActiveModal({ type: 'lightbox', idx })}
-            onJumpToPortfolioWing={jumpToPortfolioWing}
+            onNavigate={navigateTo}
           />
         )}
       </main>
@@ -385,6 +382,7 @@ export default function App() {
         onShowToast={showToast}
         onJumpToPortfolioWing={jumpToPortfolioWing}
         onJumpToTeamWing={jumpToTeamWing}
+        onOpenConnect={(ideaId) => setActiveModal({ type: 'connect', ideaId })}
         galleryItems={galleryItems}
         photoOverrides={photoOverrides}
         onChangeLightboxIndex={handleChangeLightboxIndex}

@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { useMemo, useRef, useState } from 'react';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import InkReveal from './motion/InkReveal';
 
 const GALLERY_FILTERS = [
@@ -11,36 +11,104 @@ const GALLERY_FILTERS = [
   { id: 'Behind the Scenes', label: 'Behind the Scenes' },
 ];
 
+/* Subtle scroll-linked zoom tile — works smoothly on both phone & desktop */
+function ScrollZoomTile({ item, aspectClass, onOpen }) {
+  const tileRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: tileRef,
+    offset: ['start end', 'end start'],
+  });
+
+  // Smooth spring-damped slow zoom as the user scrolls past the photo
+  const rawScale = useTransform(scrollYProgress, [0, 0.55, 1], [1.0, 1.09, 1.17]);
+  const scale = useSpring(rawScale, { stiffness: 120, damping: 24, restDelta: 0.001 });
+  const rawY = useTransform(scrollYProgress, [0, 1], ['-2%', '2%']);
+
+  return (
+    <motion.button
+      ref={tileRef}
+      type="button"
+      onClick={onOpen}
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+      className={`group relative block w-full ${aspectClass} rounded-2xl overflow-hidden bg-[#141418] border border-white/[0.08] cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ochre`}
+      aria-label={`View ${item.title}`}
+    >
+      <motion.img
+        src={item.img}
+        alt={item.title}
+        loading="lazy"
+        style={{ scale, y: rawY }}
+        className="w-full h-full object-cover will-change-transform"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 group-active:opacity-100 transition-opacity duration-300 pointer-events-none" />
+      <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-end justify-between gap-2 opacity-0 translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 group-active:opacity-100 group-active:translate-y-0 transition-all duration-300 pointer-events-none">
+        <div className="min-w-0">
+          <p className="font-sans font-semibold text-xs text-white truncate leading-tight">
+            {item.title}
+          </p>
+          <p className="text-[10px] text-white/70 truncate">{item.cat}</p>
+        </div>
+      </div>
+    </motion.button>
+  );
+}
+
+/* Split items cleanly across N columns while preserving original index */
+function splitIntoColumns(items, colCount) {
+  const cols = Array.from({ length: colCount }, () => []);
+  items.forEach((item, i) => {
+    cols[i % colCount].push(item);
+  });
+  return cols;
+}
+
+const ASPECT_CYCLE = [
+  'aspect-[4/4]',
+  'aspect-[4/5]',
+  'aspect-[5/4]',
+  'aspect-[4/5]',
+  'aspect-[4/4]',
+];
+
 export default function GalleryPage({
   galleryItems,
   onAddGalleryPhotoRequest,
   onOpenLightbox,
-  onJumpToPortfolioWing,
+  onNavigate,
 }) {
   const [activeGalleryFilter, setActiveGalleryFilter] = useState('All');
-  const stripSectionRef = useRef(null);
 
-  // Continuous scroll-driven dual filmstrips — WORKS ON ALL PHONES & DESKTOP!
-  const { scrollYProgress } = useScroll({
-    target: stripSectionRef,
-    offset: ['start end', 'end start'],
-  });
-  const row1X = useTransform(scrollYProgress, [0, 1], ['0%', '-28%']);
-  const row2X = useTransform(scrollYProgress, [0, 1], ['-28%', '0%']);
+  const indexedItems = useMemo(
+    () => galleryItems.map((item, idx) => ({ ...item, origIdx: idx })),
+    [galleryItems]
+  );
 
-  const filtered = galleryItems
-    .map((item, idx) => ({ ...item, origIdx: idx }))
-    .filter((item) => activeGalleryFilter === 'All' || item.cat === activeGalleryFilter);
+  const filtered = useMemo(
+    () =>
+      indexedItems.filter(
+        (item) => activeGalleryFilter === 'All' || item.cat === activeGalleryFilter
+      ),
+    [indexedItems, activeGalleryFilter]
+  );
 
-  const row1 = galleryItems.slice(0, 6);
-  const row2 = galleryItems.slice(6, 12);
+  // Split filmstrip rows evenly (handles community uploads gracefully too)
+  const mid = Math.ceil(indexedItems.length / 2);
+  const row1Base = indexedItems.slice(0, mid);
+  const row2Base = indexedItems.slice(mid).length > 0 ? indexedItems.slice(mid) : row1Base;
 
-  const renderStripItem = (item, origIdx, keySuffix) => (
+  // Columns for responsive staggered grid (2 mobile, 3 tablet, 5 desktop — matching reference!)
+  const desktopCols = useMemo(() => splitIntoColumns(filtered, 5), [filtered]);
+  const mobileCols = useMemo(() => splitIntoColumns(filtered, 2), [filtered]);
+
+  const renderStripItem = (item, keySuffix) => (
     <button
-      key={`${item.title}-${origIdx}-${keySuffix}`}
+      key={`${item.title}-${item.origIdx}-${keySuffix}`}
       type="button"
-      onClick={() => onOpenLightbox(origIdx)}
-      className="tactile shrink-0 w-[62vw] sm:w-64 lg:w-72 aspect-[16/10] rounded-2xl overflow-hidden border border-white/12 relative group cursor-pointer"
+      onClick={() => onOpenLightbox(item.origIdx)}
+      className="shrink-0 w-[62vw] sm:w-64 lg:w-72 aspect-[16/10] rounded-2xl overflow-hidden border border-white/12 bg-[#141418] relative group cursor-pointer active:scale-[0.98] transition-transform"
     >
       <img
         src={item.img}
@@ -48,8 +116,8 @@ export default function GalleryPage({
         loading="lazy"
         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent pointer-events-none" />
-      <span className="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-ink/75 backdrop-blur-sm text-[10px] font-semibold text-paper">
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent pointer-events-none" />
+      <span className="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-ink/75 backdrop-blur-sm text-[10px] font-semibold text-paper max-w-[85%] truncate">
         {item.title}
       </span>
     </button>
@@ -119,85 +187,141 @@ export default function GalleryPage({
         </div>
       </div>
 
-      {/* Scroll-Driven Dual Kinetic Filmstrips (Obsidian Ink Cinema Lane — ALL VIEWPORTS!) */}
-      <div
-        ref={stripSectionRef}
-        className="grid-ink text-paper py-12 sm:py-16 overflow-hidden border-y border-white/10"
-      >
+      {/* CONTINUOUS AUTONOMOUS DUAL FILMSTRIP (MOVES CONSTANTLY — NO SCROLL NEEDED!) */}
+      <div className="filmstrip-lane grid-ink text-paper py-12 sm:py-16 overflow-hidden border-y border-white/10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-5 flex items-center justify-between gap-3">
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-paper/60">
-            Scroll-Driven Dual Filmstrip
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-paper/65 inline-flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-vermilion animate-pulse" />
+            Live Dual Filmstrip
           </span>
           <span className="font-hand text-lg text-ochre leading-none">
-            keep scrolling to glide &#8600;
+            tap any photo to expand &#8600;
           </span>
         </div>
 
-        {/* Row 1 — glides left on vertical scroll (duplicated for zero edge gaps) */}
+        {/* Row 1 — continuously glides left */}
         <div className="overflow-hidden mb-3.5 sm:mb-4">
-          <motion.div
-            id="filmstrip-1"
-            style={{ x: row1X }}
-            className="flex gap-3.5 sm:gap-4 w-max px-4 will-change-transform"
-          >
-            {row1.map((it, i) => renderStripItem(it, i, 'a'))}
-            {row1.map((it, i) => renderStripItem(it, i, 'b'))}
-          </motion.div>
+          <div id="filmstrip-1" className="filmstrip-track-left">
+            <div className="flex gap-3.5 sm:gap-4 pr-3.5 sm:pr-4">
+              {row1Base.map((it) => renderStripItem(it, 'r1a'))}
+            </div>
+            <div className="flex gap-3.5 sm:gap-4 pr-3.5 sm:pr-4" aria-hidden="true">
+              {row1Base.map((it) => renderStripItem(it, 'r1b'))}
+            </div>
+          </div>
         </div>
 
-        {/* Row 2 — glides right on vertical scroll */}
+        {/* Row 2 — continuously glides right */}
         <div className="overflow-hidden">
-          <motion.div
-            id="filmstrip-2"
-            style={{ x: row2X }}
-            className="flex gap-3.5 sm:gap-4 w-max px-4 will-change-transform"
-          >
-            {row2.map((it, i) => renderStripItem(it, i + 6, 'a'))}
-            {row2.map((it, i) => renderStripItem(it, i + 6, 'b'))}
-          </motion.div>
+          <div id="filmstrip-2" className="filmstrip-track-right">
+            <div className="flex gap-3.5 sm:gap-4 pr-3.5 sm:pr-4">
+              {row2Base.map((it) => renderStripItem(it, 'r2a'))}
+            </div>
+            <div className="flex gap-3.5 sm:gap-4 pr-3.5 sm:pr-4" aria-hidden="true">
+              {row2Base.map((it) => renderStripItem(it, 'r2b'))}
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Staggered White Cotton-Paper Masonry Wall */}
-      <div className="grid-paper pt-14 sm:pt-16 pb-20 sm:pb-24">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div id="gallery-masonry" className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
-            {filtered.map((item, idx) => (
-              <InkReveal
-                key={`${item.title}-${item.origIdx}`}
-                delay={(idx % 3) * 0.05}
-                className="break-inside-avoid"
+      {/* 5-COLUMN STAGGERED DARK PHOTO WALL WITH SCROLL-DRIVEN SLOW ZOOM */}
+      <div className="bg-[#070709] text-paper pt-16 sm:pt-24 pb-20 sm:pb-24 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-6">
+          <InkReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10 sm:mb-14">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-ochre mb-2">
+                Community Wall &bull; {String(filtered.length).padStart(2, '0')} Photos
+              </p>
+              <h2 className="font-sans font-extrabold text-3xl sm:text-5xl tracking-[-0.035em] text-paper leading-[1.02]">
+                Moments worth{' '}
+                <span className="font-serif italic font-normal text-paper/90">keeping.</span>
+              </h2>
+            </div>
+            <p className="font-hand text-xl sm:text-2xl text-paper/65 leading-none">
+              scroll slowly to zoom in &#8600;
+            </p>
+          </InkReveal>
+
+          {filtered.length === 0 ? (
+            <div className="rounded-3xl border border-white/10 bg-white/[0.03] py-16 text-center">
+              <p className="text-sm text-paper/65">No photos in this category yet.</p>
+              <button
+                type="button"
+                onClick={() => setActiveGalleryFilter('All')}
+                className="mt-4 px-5 py-2 rounded-full bg-paper text-ink text-xs font-semibold cursor-pointer"
               >
-                <article className="rounded-2xl overflow-hidden bg-paper border border-ink/10 shadow-[0_10px_24px_rgba(14,14,16,0.04)] group">
-                  <button
-                    type="button"
-                    onClick={() => onOpenLightbox(item.origIdx)}
-                    className="relative overflow-hidden cursor-pointer block w-full text-left"
-                  >
-                    <img
-                      src={item.img}
-                      alt={item.title}
-                      loading="lazy"
-                      className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </button>
-                  <div className="p-4 flex items-center justify-between gap-2">
-                    <div className="min-w-0">
-                      <h4 className="font-sans font-bold text-sm text-ink truncate">{item.title}</h4>
-                      <p className="text-[11px] text-ink-muted">{item.cat}</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => onJumpToPortfolioWing(item.wingId)}
-                      className="shrink-0 px-2.5 py-1 rounded-full bg-paper-soft border border-ink/10 hover:bg-ink hover:text-paper text-[10px] font-semibold text-ink transition-colors cursor-pointer"
+                Show All Photos
+              </button>
+            </div>
+          ) : (
+            <>
+              {/* Desktop 5-Column Staggered Wall (exact visual rhythm of reference) */}
+              <div
+                id="gallery-masonry-desktop"
+                className="hidden lg:grid lg:grid-cols-5 gap-4 items-start"
+              >
+                {desktopCols.map((colItems, colIdx) => {
+                  const isOffset = colIdx === 1 || colIdx === 3;
+                  return (
+                    <div
+                      key={`dcol-${colIdx}`}
+                      className={`flex flex-col gap-4 ${isOffset ? 'mt-16' : ''}`}
                     >
-                      {item.wingName} &#8599;
-                    </button>
+                      {colItems.map((item, rowIdx) => (
+                        <ScrollZoomTile
+                          key={`${item.title}-${item.origIdx}-d`}
+                          item={item}
+                          aspectClass={ASPECT_CYCLE[(colIdx + rowIdx) % ASPECT_CYCLE.length]}
+                          onOpen={() => onOpenLightbox(item.origIdx)}
+                        />
+                      ))}
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Mobile / Tablet 2-Column Staggered Wall (smooth touch scroll zoom!) */}
+              <div
+                id="gallery-masonry-mobile"
+                className="grid grid-cols-2 gap-3 sm:gap-4 items-start lg:hidden"
+              >
+                {mobileCols.map((colItems, colIdx) => (
+                  <div
+                    key={`mcol-${colIdx}`}
+                    className={`flex flex-col gap-3 sm:gap-4 ${colIdx === 1 ? 'mt-8 sm:mt-12' : ''}`}
+                  >
+                    {colItems.map((item, rowIdx) => (
+                      <ScrollZoomTile
+                        key={`${item.title}-${item.origIdx}-m`}
+                        item={item}
+                        aspectClass={(colIdx + rowIdx) % 2 === 0 ? 'aspect-[4/5]' : 'aspect-square'}
+                        onOpen={() => onOpenLightbox(item.origIdx)}
+                      />
+                    ))}
                   </div>
-                </article>
-              </InkReveal>
-            ))}
-          </div>
+                ))}
+              </div>
+            </>
+          )}
+
+          {/* Clean transition to Team (Team section itself is untouched) */}
+          <InkReveal className="mt-20 sm:mt-24 pt-12 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-paper/50 mb-1">
+                Next Up
+              </p>
+              <h3 className="font-sans font-extrabold text-2xl sm:text-3xl tracking-[-0.03em] text-paper">
+                Meet the people behind these moments.
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('team')}
+              className="tactile self-start sm:self-auto shrink-0 px-7 py-3.5 rounded-full bg-paper text-ink hover:bg-vermilion hover:text-white text-sm font-semibold transition-colors cursor-pointer"
+            >
+              Meet the Team &rarr;
+            </button>
+          </InkReveal>
         </div>
       </div>
     </section>

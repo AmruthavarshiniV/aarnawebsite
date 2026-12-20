@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { pastEventsData, upcomingEventsData, wingsData } from '../data/aarnaData';
+import {
+  freelanceIdeasData,
+  pastEventsData,
+  upcomingEventsData,
+  wingsData,
+} from '../data/aarnaData';
 
 function ModalShell({ isOpen, onClose, maxWidth = 'sm:max-w-lg', dark = true, children, id }) {
   const handleBackdropClick = (e) => {
@@ -51,21 +56,26 @@ export default function Modals({
   onShowToast,
   onJumpToPortfolioWing,
   onJumpToTeamWing,
+  onOpenConnect,
   galleryItems,
   photoOverrides,
   onChangeLightboxIndex,
 }) {
   const [applySubmitted, setApplySubmitted] = useState(false);
+  const [connectSubmitted, setConnectSubmitted] = useState(false);
 
   const isApplyOpen = activeModal?.type === 'apply';
   const isMemberOpen = activeModal?.type === 'member';
   const isWingOpen = activeModal?.type === 'wing';
+  const isFreelanceOpen = activeModal?.type === 'freelance';
+  const isConnectOpen = activeModal?.type === 'connect';
   const isEventOpen = activeModal?.type === 'event';
   const isRecapOpen = activeModal?.type === 'recap';
   const isLightboxOpen = activeModal?.type === 'lightbox';
 
   const handleClose = () => {
     setApplySubmitted(false);
+    setConnectSubmitted(false);
     onClose();
   };
 
@@ -74,6 +84,7 @@ export default function Modals({
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setApplySubmitted(false);
+        setConnectSubmitted(false);
         onClose();
         return;
       }
@@ -101,6 +112,10 @@ export default function Modals({
 
   const detailWing = isWingOpen
     ? wingsData.find((w) => w.id === activeModal.wingId)
+    : null;
+
+  const detailIdea = isFreelanceOpen
+    ? freelanceIdeasData.find((item) => item.id === activeModal.ideaId)
     : null;
 
   const detailEvent = isEventOpen
@@ -346,6 +361,185 @@ export default function Modals({
             </div>
           </div>
         )}
+      </ModalShell>
+
+      {/* 3b. Freelancing Idea Detail Modal */}
+      <ModalShell id="freelance-modal" isOpen={isFreelanceOpen} onClose={handleClose} dark>
+        {detailIdea && (
+          <div className="p-6 sm:p-8">
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ochre tabular-nums">
+                {detailIdea.num} // {detailIdea.group}
+              </span>
+              <button
+                type="button"
+                onClick={handleClose}
+                aria-label="Close"
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-lg cursor-pointer"
+              >
+                &times;
+              </button>
+            </div>
+            <h3 className="font-sans font-extrabold text-2xl sm:text-3xl tracking-[-0.03em] text-paper">
+              {detailIdea.title}
+            </h3>
+            <p className="font-serif italic text-lg text-ochre mt-1">
+              {detailIdea.subtitle}
+            </p>
+            <p className="text-sm text-ink-dark-muted leading-relaxed mt-4">
+              {detailIdea.fullDesc}
+            </p>
+
+            <div className="mt-5">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-paper/50 mb-2">
+                What You Can Work On
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {detailIdea.deliverables.map((d) => (
+                  <span
+                    key={d}
+                    className="px-3 py-1 rounded-full border border-white/12 bg-white/6 text-xs text-paper/85"
+                  >
+                    {d}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {detailIdea.examples && (
+              <div className="mt-5 pt-4 border-t border-white/10">
+                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-paper/50 mb-2">
+                  Sample Gigs &amp; Ideas
+                </p>
+                <ul className="space-y-1.5">
+                  {detailIdea.examples.map((ex, i) => (
+                    <li key={ex} className="flex items-center gap-2 text-xs sm:text-sm text-paper/80">
+                      <span className="text-[10px] font-bold text-vermilion tabular-nums">
+                        0{i + 1}
+                      </span>
+                      <span>{ex}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className="pt-5 mt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <span className="text-xs text-paper/65">
+                {detailIdea.format} &bull; {detailIdea.turnaround}
+              </span>
+              <button
+                type="button"
+                onClick={() => onOpenConnect(detailIdea.id)}
+                className="px-5 py-2.5 rounded-full bg-vermilion hover:bg-paper hover:text-ink text-white font-semibold text-xs transition-colors cursor-pointer"
+              >
+                {detailIdea.ctaLabel} &rarr;
+              </button>
+            </div>
+          </div>
+        )}
+      </ModalShell>
+
+      {/* 3c. Freelancing Connect / Pitch Interest Modal */}
+      <ModalShell id="connect-modal" isOpen={isConnectOpen} onClose={handleClose} dark>
+        <div className="p-6 sm:p-8">
+          <div className="flex items-start justify-between mb-6">
+            <div>
+              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ochre">
+                Freelance Collaboration
+              </span>
+              <h3 className="font-serif italic text-3xl text-paper leading-tight mt-0.5">
+                Connect With Us.
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={handleClose}
+              aria-label="Close"
+              className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-lg cursor-pointer"
+            >
+              &times;
+            </button>
+          </div>
+
+          {!connectSubmitted ? (
+            <form
+              id="connect-form"
+              onSubmit={(e) => {
+                e.preventDefault();
+                setConnectSubmitted(true);
+                onShowToast('Request sent! We will connect soon ✓');
+              }}
+              className="space-y-3.5"
+            >
+              <input
+                type="text"
+                required
+                placeholder="Your Full Name"
+                className="w-full px-4 py-3 rounded-xl bg-white/6 border border-white/14 text-sm text-white placeholder-white/40 focus:outline-none focus:border-vermilion"
+              />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input
+                  type="email"
+                  required
+                  placeholder="Email Address"
+                  className="w-full px-4 py-3 rounded-xl bg-white/6 border border-white/14 text-sm text-white placeholder-white/40 focus:outline-none focus:border-vermilion"
+                />
+                <input
+                  type="text"
+                  placeholder="Phone / Instagram (Optional)"
+                  className="w-full px-4 py-3 rounded-xl bg-white/6 border border-white/14 text-sm text-white placeholder-white/40 focus:outline-none focus:border-vermilion"
+                />
+              </div>
+              <select
+                key={activeModal?.ideaId || 'custom-idea'}
+                name="freelanceTrack"
+                defaultValue={activeModal?.ideaId || 'custom-idea'}
+                className="w-full px-4 py-3 rounded-xl bg-[#18181C] border border-white/14 text-sm text-white focus:outline-none focus:border-vermilion"
+              >
+                {freelanceIdeasData.map((idea) => (
+                  <option key={idea.id} value={idea.id}>
+                    {idea.num} — {idea.id === 'custom-idea' ? 'Other / Custom Freelancing Idea' : idea.title}
+                  </option>
+                ))}
+              </select>
+              <textarea
+                rows={3}
+                required
+                placeholder="Tell us about your interest or freelancing idea (e.g. I edit reels in CapCut/Premiere, or I want to pitch a new idea)..."
+                className="w-full px-4 py-3 rounded-xl bg-white/6 border border-white/14 text-sm text-white placeholder-white/40 focus:outline-none focus:border-vermilion resize-none"
+              />
+              <input
+                type="url"
+                placeholder="Sample Work / Portfolio / Drive Link (Optional)"
+                className="w-full px-4 py-3 rounded-xl bg-white/6 border border-white/14 text-sm text-white placeholder-white/40 focus:outline-none focus:border-vermilion"
+              />
+              <button
+                type="submit"
+                className="w-full py-3.5 rounded-full bg-vermilion hover:bg-paper hover:text-ink text-white font-semibold text-sm transition-colors active:scale-[0.98] cursor-pointer"
+              >
+                Send &amp; Connect &rarr;
+              </button>
+            </form>
+          ) : (
+            <div id="connect-success" className="text-center py-8 space-y-3">
+              <div className="w-12 h-12 rounded-full bg-emerald text-ink font-bold text-xl flex items-center justify-center mx-auto">
+                &#10003;
+              </div>
+              <h4 className="font-serif italic text-3xl text-paper">We&apos;ll Be in Touch.</h4>
+              <p className="text-sm text-ink-dark-muted max-w-xs mx-auto leading-relaxed">
+                Thanks for reaching out to AARNA! We received your freelancing interest and will connect with you shortly.
+              </p>
+              <button
+                type="button"
+                onClick={handleClose}
+                className="px-6 py-2 rounded-full border border-white/20 text-xs font-semibold cursor-pointer hover:bg-white/10"
+              >
+                Done
+              </button>
+            </div>
+          )}
+        </div>
       </ModalShell>
 
       {/* 4. Upcoming Event Details Bottom-Sheet Modal (NO RSVP) */}
