@@ -7,7 +7,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import InkReveal from './motion/InkReveal';
+import InkReveal from '../../components/motion/InkReveal';
 
 function SquareCard({
   children,

@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
-import InkReveal from './motion/InkReveal';
+import InkReveal from '../../components/motion/InkReveal';
 
 const GALLERY_FILTERS = [
   { id: 'All', label: 'All Moments' },

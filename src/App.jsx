@@ -3,15 +3,22 @@ import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
 import { initialGalleryItems } from './data/aarnaData';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import HomePage from './components/HomePage';
-import TeamPage from './components/TeamPage';
-import EventsPage from './components/EventsPage';
-import PortfoliosPage from './components/PortfoliosPage';
-import GalleryPage from './components/GalleryPage';
+import HomePage from './pages/home/HomePage';
+import TeamPage from './pages/team/TeamPage';
+import EventsPage from './pages/events/EventsPage';
+import PortfoliosPage from './pages/portfolios/PortfoliosPage';
+import GalleryPage from './pages/gallery/GalleryPage';
 import Modals from './components/Modals';
+import AdminPage from './pages/admin/AdminPage';
 import Preloader from './components/motion/Preloader';
 
 const VALID_ROUTES = ['home', 'team', 'events', 'portfolios', 'gallery'];
+
+function isAdminPath() {
+  const path = window.location.pathname.replace(/\/+$/, '');
+  const hash = window.location.hash.replace(/^#\/?/, '');
+  return path === '/admin' || hash === 'admin';
+}
 
 function getHashRoute() {
   const hash = window.location.hash.replace('#', '');
@@ -19,6 +26,7 @@ function getHashRoute() {
 }
 
 export default function App() {
+  const [showAdmin, setShowAdmin] = useState(isAdminPath);
   const [activeRoute, setActiveRoute] = useState(getHashRoute);
   const [isDarkNav, setIsDarkNav] = useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
@@ -85,9 +93,17 @@ export default function App() {
   );
 
   useEffect(() => {
-    const onHashChange = () => navigateTo(getHashRoute(), false);
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    const onUrlChange = () => {
+      const admin = isAdminPath();
+      setShowAdmin(admin);
+      if (!admin) navigateTo(getHashRoute(), false);
+    };
+    window.addEventListener('hashchange', onUrlChange);
+    window.addEventListener('popstate', onUrlChange);
+    return () => {
+      window.removeEventListener('hashchange', onUrlChange);
+      window.removeEventListener('popstate', onUrlChange);
+    };
   }, [navigateTo]);
 
   // Body scroll lock when modal or mobile drawer is open
@@ -268,6 +284,18 @@ export default function App() {
   const handleRevealStart = useCallback(() => {
     setIntroReady(true);
   }, []);
+
+  if (showAdmin) {
+    return (
+      <AdminPage
+        onExit={() => {
+          window.history.pushState(null, '', '/');
+          setShowAdmin(false);
+          navigateTo('home', false);
+        }}
+      />
+    );
+  }
 
   return (
     <MotionConfig reducedMotion="user">

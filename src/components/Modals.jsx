@@ -7,6 +7,20 @@ import {
   wingsData,
 } from '../data/aarnaData';
 
+const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
+
+async function sendToInbox(payload) {
+  try {
+    await fetch(`${API_BASE}/api/contact`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+  } catch {
+    // Backend may be offline in static preview; keep UX smooth
+  }
+}
+
 function ModalShell({ isOpen, onClose, maxWidth = 'sm:max-w-lg', dark = true, children, id }) {
   const handleBackdropClick = (e) => {
     if (e.target === e.currentTarget) onClose();
@@ -182,6 +196,20 @@ export default function Modals({
               id="apply-form"
               onSubmit={(e) => {
                 e.preventDefault();
+                const fields = e.currentTarget.elements;
+                const name = fields[0]?.value?.trim() || 'Applicant';
+                const email = fields[1]?.value?.trim() || '';
+                const year = fields[2]?.value || '';
+                const team = fields[3]?.value || '';
+                const role = fields[4]?.value?.trim() || '';
+                const link = fields[5]?.value?.trim() || '';
+                sendToInbox({
+                  name,
+                  email,
+                  subject: `Team Application: ${team}`,
+                  message: `Role Interest: ${role}\nYear: ${year}\nTeam: ${team}${link ? `\nPortfolio/Link: ${link}` : ''}`,
+                  source: 'apply',
+                });
                 setApplySubmitted(true);
                 onShowToast('Application submitted ✓');
               }}
@@ -467,6 +495,20 @@ export default function Modals({
               id="connect-form"
               onSubmit={(e) => {
                 e.preventDefault();
+                const fields = e.currentTarget.elements;
+                const name = fields[0]?.value?.trim() || 'Visitor';
+                const email = fields[1]?.value?.trim() || '';
+                const phone = fields[2]?.value?.trim() || '';
+                const track = fields[3]?.value || '';
+                const body = fields[4]?.value?.trim() || '';
+                const link = fields[5]?.value?.trim() || '';
+                sendToInbox({
+                  name,
+                  email,
+                  subject: `Contact / Pitch: ${track || 'General Inquiry'}`,
+                  message: `${body}${phone ? `\n\nPhone/IG: ${phone}` : ''}${link ? `\nSample Link: ${link}` : ''}`,
+                  source: 'connect',
+                });
                 setConnectSubmitted(true);
                 onShowToast('Request sent! We will connect soon ✓');
               }}

@@ -5,10 +5,10 @@ import {
   eventsFilterOptions,
   totalConfirmedEvents,
   upcomingEventsConfig,
-} from '../data/eventsData';
-import { artAssetSlots } from '../data/artAssets';
-import FloatingArtStage from './motion/FloatingArtStage';
-import ScrollInkThread from './motion/ScrollInkThread';
+} from '../../data/eventsData';
+import { artAssetSlots } from '../../data/artAssets';
+import FloatingArtStage from '../../components/motion/FloatingArtStage';
+import ScrollInkThread from '../../components/motion/ScrollInkThread';
 import SkillQuestCard from './SkillQuestCard';
 import IshanyaVideoCard from './IshanyaVideoCard';
 import './EventsPage.css';

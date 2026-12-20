@@ -6,13 +6,13 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { wingsData } from '../data/aarnaData';
+import { wingsData } from '../../data/aarnaData';
 import AutoImageSlider from './AutoImageSlider';
 import CampusMapSection from './CampusMapSection';
 import HowWeWorkSection from './HowWeWorkSection';
 import PassionDeckSection from './PassionDeckSection';
 import SocialCircleSection from './SocialCircleSection';
-import InkReveal from './motion/InkReveal';
+import InkReveal from '../../components/motion/InkReveal';
 
 const HERO_CARDS_LEFT = [
   {

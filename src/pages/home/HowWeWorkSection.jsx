@@ -10,7 +10,7 @@ import {
   useTransform,
   useVelocity,
 } from 'framer-motion';
-import ScrollInkThread from './motion/ScrollInkThread';
+import ScrollInkThread from '../../components/motion/ScrollInkThread';
 
 const BEATS = [
   {

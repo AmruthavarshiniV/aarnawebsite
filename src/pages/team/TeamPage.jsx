@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { teamGroupPhotoDefault } from '../data/aarnaData';
+import { teamGroupPhotoDefault } from '../../data/aarnaData';
 import {
   teamFilterOptions,
   teamSectionsData,
   totalTeamMembers,
-} from '../data/teamData';
+} from '../../data/teamData';
 import TeamSectionCard from './TeamSectionCard';
-import InkReveal from './motion/InkReveal';
+import InkReveal from '../../components/motion/InkReveal';
 import './TeamPage.css';
 
 function MemberDetailSheet({ selection, onClose, onJumpToPortfolioWing }) {

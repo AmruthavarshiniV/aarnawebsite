@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
-import InkReveal from './motion/InkReveal';
+import InkReveal from '../../components/motion/InkReveal';
 
 const SOCIAL_LINKS = {
   instagram: 'https://www.instagram.com/aarna.vbit/',

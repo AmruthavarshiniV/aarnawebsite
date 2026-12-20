@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { freelanceIdeasData } from '../data/aarnaData';
-import InkReveal from './motion/InkReveal';
+import { freelanceIdeasData } from '../../data/aarnaData';
+import InkReveal from '../../components/motion/InkReveal';
 
 const IDEA_FILTERS = [
   { id: 'All', label: 'All 8 Ideas' },

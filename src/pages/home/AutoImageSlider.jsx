@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { homeSlidesData } from '../data/aarnaData';
+import { homeSlidesData } from '../../data/aarnaData';
 
 const AUTO_INTERVAL_MS = 3800;
 
