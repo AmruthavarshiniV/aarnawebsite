@@ -6,8 +6,12 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { wingsData } from '../../data/aarnaData';
-import AutoImageSlider from './AutoImageSlider';
+import {
+  AARNA_VBIT_URL,
+  ARCHIVE_PHOTOS,
+  JOURNEY_PHOTOS,
+  VBIT_CAMPUS_PHOTO,
+} from '../../data/homePhotos';
 import CampusMapSection from './CampusMapSection';
 import HowWeWorkSection from './HowWeWorkSection';
 import PassionDeckSection from './PassionDeckSection';
@@ -118,32 +122,65 @@ const HERO_CARDS_RIGHT = [
   },
 ];
 
-const SHOWCASE_WALL = [
+const CLUB_IDENTITY_PILLARS = [
   {
-    title: 'Creator Summit Keynote',
-    tag: 'Events',
-    wingId: 'core',
-    src: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=640&q=80',
+    id: 'mission',
+    num: '01',
+    label: 'Our Mission',
+    accentClass: 'text-vermilion',
+    dotClass: 'bg-vermilion',
+    title: 'Skills into thriving opportunities.',
+    body: 'Our mission is to empower students to harness their skills and passions, transforming them into thriving professional opportunities. We strive to inspire growth that is both personal and professional, paving the way for fulfilling careers and impactful contributions to the world.',
   },
   {
-    title: 'Late-Night UI Critique',
-    tag: 'Design',
-    wingId: 'design',
-    src: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=640&q=80',
-  },
-  {
-    title: 'Film & Stage Crew',
-    tag: 'Production',
-    wingId: 'production',
-    src: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=640&q=80',
-  },
-  {
-    title: 'Web Build Jam',
-    tag: 'Technical',
-    wingId: 'technical',
-    src: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=640&q=80',
+    id: 'vision',
+    num: '02',
+    label: 'Our Vision',
+    accentClass: 'text-emerald',
+    dotClass: 'bg-emerald',
+    title: 'Igniting financial independence.',
+    body: 'Our vision is to ignite the spark of potential in students, empowering them to embark on a journey toward financial independence. We cultivate a thriving ecosystem of innovation and freelancing, nurturing a culture where creativity and ambition flourish across both technical and non-technical enthusiasts.',
   },
 ];
+
+const VBIT_HIGHLIGHT_CELLS = [
+  {
+    value: '02+',
+    label: 'Founder Collaborations',
+    note: 'Founders noticed VBIT & partnered directly with AARNA.',
+    colorClass: 'text-paper',
+  },
+  {
+    value: '₹30–50K',
+    label: 'Funding Secured',
+    note: 'Backed real student ideas & creative club initiatives.',
+    colorClass: 'text-ochre',
+  },
+  {
+    value: '08',
+    label: 'Active Creative Wings',
+    note: 'Core, Design, Tech, Production, SMP, Marketing & more.',
+    colorClass: 'text-vermilion',
+  },
+  {
+    value: '100%',
+    label: 'Student-Led Studio',
+    note: 'Built on campus at VBIT, Ghatkesar, Hyderabad.',
+    colorClass: 'text-emerald',
+  },
+];
+
+function handlePhotoFallback(fallbackUrl) {
+  return (e) => {
+    const img = e.currentTarget;
+    if (fallbackUrl && !img.dataset.fallbackTried) {
+      img.dataset.fallbackTried = '1';
+      img.src = fallbackUrl;
+    } else {
+      img.style.opacity = '0.18';
+    }
+  };
+}
 
 function DoodleSparkle({ className = '', delay = 0 }) {
   return (
@@ -364,29 +401,6 @@ function CollagePolaroid({ card, src, onUpload, onOpen, index = 0, introReady = 
   );
 }
 
-const ARCHIVE_ITEMS = [
-  {
-    src: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80',
-    alt: 'Studio Sprint',
-    chip: '01 · Sprints',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=80',
-    alt: 'Design Critique',
-    chip: 'Design',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=80',
-    alt: 'Collaboration',
-    chip: 'Crew',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=80',
-    alt: 'Production',
-    chip: 'Production',
-  },
-];
-
 function ArchiveShutterCard({ item, onNavigate, tiltFrom = 0, className = '' }) {
   const frameRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -413,6 +427,7 @@ function ArchiveShutterCard({ item, onNavigate, tiltFrom = 0, className = '' }) 
         src={item.src}
         alt={item.alt}
         loading="lazy"
+        onError={handlePhotoFallback(item.fallback)}
         style={{ y: imgY }}
         className="w-full h-full object-cover scale-[1.24] will-change-transform"
       />
@@ -493,8 +508,6 @@ export default function HomePage({
   const highlightX = useTransform(heroScroll, [0, 1], [0, -24]);
   const ctaY = useTransform(heroScroll, [0, 1], [0, 56]);
   const ctaOpacity = useTransform(heroScroll, [0, 0.65], [1, 0.12]);
-  const pillY = useTransform(heroScroll, [0, 1], [0, 42]);
-  const pillOpacity = useTransform(heroScroll, [0, 0.55], [1, 0]);
   const keepCueOpacity = useTransform(heroScroll, [0, 0.2], [1, 0]);
   const mobileColLeftY = useTransform(heroScroll, [0, 1], [0, -24]);
   const mobileColRightY = useTransform(heroScroll, [0, 1], [0, 26]);
@@ -542,13 +555,10 @@ export default function HomePage({
     document.getElementById('home-showcase')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const homePhoto1 =
-    photoOverrides['home-photo-1'] ||
-    'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80';
+  const homePhoto1 = photoOverrides['home-photo-1'] || JOURNEY_PHOTOS.spark.src;
   const homePhoto2 = photoOverrides['home-photo-2'] || '';
-  const homePhoto3 =
-    photoOverrides['home-photo-3'] ||
-    'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=700&q=80';
+  const homePhoto3 = photoOverrides['home-photo-3'] || JOURNEY_PHOTOS.craft.src;
+  const homePhoto5 = photoOverrides['home-photo-5'] || JOURNEY_PHOTOS.today.src;
 
   const mobileLeftCards = [HERO_CARDS_LEFT[0], HERO_CARDS_RIGHT[0], HERO_CARDS_LEFT[2]];
   const mobileRightCards = [HERO_CARDS_LEFT[1], HERO_CARDS_RIGHT[1], HERO_CARDS_RIGHT[2]];
@@ -618,23 +628,6 @@ export default function HomePage({
 
           {/* CENTERED EDITORIAL QUOTE STACK (sits at z-20 so cards literally burst out from BEHIND the quote!) */}
           <div className="relative z-20 w-full min-w-0 max-w-[560px] xl:max-w-[660px] mx-auto text-center pt-3 pb-4 lg:py-8">
-            {/* Eyebrow Pill */}
-            <motion.div
-              style={{ y: pillY, opacity: pillOpacity }}
-              className="inline-block max-w-full"
-            >
-              <motion.div
-                initial={{ opacity: 0, y: 12, scale: 0.94 }}
-                animate={introReady ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 12, scale: 0.94 }}
-                transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-                className="inline-flex items-center gap-2 max-w-full px-3 sm:px-4 py-1.5 rounded-full bg-white/95 border border-ink/10 shadow-[0_6px_18px_rgba(14,14,16,0.05)] text-[9.5px] sm:text-[11px] font-bold uppercase tracking-[0.09em] sm:tracking-[0.14em] text-ink whitespace-nowrap mb-5 sm:mb-7"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald shrink-0" />
-                <span className="sm:hidden">AARNA &bull; Passion into Profits</span>
-                <span className="hidden sm:inline">AARNA Club &bull; Turning Passion into Profits</span>
-              </motion.div>
-            </motion.div>
-
             {/* Centered Quote Headline + Animated Lime Highlighter Brush Sweep */}
             <motion.div
               style={{ y: headlineY, scale: headlineScale, opacity: headlineOpacity }}
@@ -819,46 +812,99 @@ export default function HomePage({
       </div>
 
       {/* =========================================================
-          DARK PHOTO-WALL SHOWCASE + AUTO SLIDER (rises smoothly beneath hero like the video!)
+          DARK "WHAT IS AARNA" + MISSION & VISION
           ========================================================= */}
       <div
         id="home-showcase"
         className="grid-ink text-paper pt-12 sm:pt-16 pb-16 sm:pb-20 rounded-t-[30px] sm:rounded-t-[40px] -mt-3 relative z-20 overflow-x-clip shadow-[0_-20px_50px_rgba(14,14,16,0.14)]"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          {/* 4-Column Dark Studio Wall (video scroll transition!) */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-14 sm:mb-16">
-            {SHOWCASE_WALL.map((item, idx) => (
-              <InkReveal key={item.title} delay={idx * 0.05}>
-                <button
-                  type="button"
-                  onClick={() => onJumpToTeamWing(item.wingId)}
-                  className="group relative w-full aspect-[4/3] sm:aspect-[5/4] rounded-2xl overflow-hidden border border-white/10 bg-black cursor-pointer text-left"
-                >
-                  <img
-                    src={item.src}
-                    alt={item.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
-                  <div className="absolute bottom-2.5 left-3 right-3 flex items-end justify-between gap-2">
-                    <span className="text-[10.5px] sm:text-[11px] font-semibold text-white leading-tight truncate">{item.title}</span>
-                    <span className="hidden sm:inline text-[9px] font-bold uppercase tracking-[0.14em] text-[#D4FF3F] shrink-0">
-                      {item.tag}
+          {/* Interactive What is AARNA, Mission & Vision Panel (clicks redirect to vbithyd.ac.in/aarna/) */}
+          <div className="space-y-4">
+            <InkReveal>
+              <motion.a
+                href={AARNA_VBIT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ y: -4 }}
+                whileTap={{ scale: 0.99 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+                className="group relative block rounded-[26px] border border-white/12 bg-white/[0.03] hover:bg-white/[0.06] hover:border-white/25 p-6 sm:p-9 lg:p-10 transition-colors overflow-hidden"
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-20 -right-16 w-64 h-64 rounded-full bg-vermilion/14 blur-3xl transition-opacity duration-500 group-hover:opacity-100 opacity-70"
+                />
+                <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-10">
+                  <div className="max-w-2xl">
+                    <div className="flex flex-wrap items-center gap-2.5 mb-3">
+                      <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/12 text-[10px] font-bold uppercase tracking-[0.18em] text-[#D4FF3F]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#D4FF3F]" />
+                        Official Club &bull; VBIT
+                      </span>
+                      <span className="font-hand text-xl text-ochre leading-none">
+                        &ldquo;Turning Passions into Profits&rdquo;
+                      </span>
+                    </div>
+                    <h2 className="font-sans font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.04em] leading-[1.0] text-paper">
+                      What is{' '}
+                      <span className="font-serif italic font-normal text-[1.12em]">
+                        AARNA?
+                      </span>
+                    </h2>
+                    <p className="text-sm sm:text-[15px] text-paper/78 mt-4 leading-relaxed">
+                      Aarna is more than just a college club&mdash;it&apos;s a dynamic platform for ambitious students to transform their skills into opportunities and their passions into profit. Whether you&apos;re a coder, writer, designer, marketer, or eager to uncover hidden talents, Aarna empowers you to refine your craft and build real income while pursuing your studies.
+                    </p>
+                  </div>
+
+                  <div className="shrink-0 flex items-center lg:flex-col lg:items-end justify-between gap-3">
+                    <span className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-paper text-ink group-hover:bg-vermilion group-hover:text-white font-semibold text-xs sm:text-sm whitespace-nowrap transition-colors shadow-lg">
+                      <span>Visit Official Page</span>
+                      <span className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">
+                        &#8599;
+                      </span>
+                    </span>
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-paper/45">
+                      vbithyd.ac.in/aarna
                     </span>
                   </div>
-                </button>
-              </InkReveal>
-            ))}
-          </div>
+                </div>
+              </motion.a>
+            </InkReveal>
 
-          {/* Existing Auto-Sliding Image Showcase */}
-          <div className="rounded-[28px] bg-paper text-ink p-4 sm:p-6 shadow-2xl">
-            <AutoImageSlider
-              onNavigate={onNavigate}
-              onJumpToTeamWing={onJumpToTeamWing}
-            />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {CLUB_IDENTITY_PILLARS.map((pillar, idx) => (
+                <InkReveal key={pillar.id} delay={0.08 + idx * 0.08}>
+                  <motion.a
+                    href={AARNA_VBIT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ y: -4 }}
+                    whileTap={{ scale: 0.99 }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+                    className="group relative flex flex-col justify-between h-full rounded-[24px] border border-white/12 bg-white/[0.025] hover:bg-white/[0.06] hover:border-white/25 p-6 sm:p-7 transition-colors"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-3 mb-4">
+                        <span className={`inline-flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.2em] ${pillar.accentClass}`}>
+                          <span className={`w-1.5 h-1.5 rounded-full ${pillar.dotClass}`} />
+                          {pillar.num} &bull; {pillar.label}
+                        </span>
+                        <span className="text-paper/40 group-hover:text-paper group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-sm">
+                          &#8599;
+                        </span>
+                      </div>
+                      <h3 className="font-serif italic text-2xl sm:text-[28px] text-paper leading-[1.08]">
+                        {pillar.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-paper/72 mt-3 leading-relaxed">
+                        {pillar.body}
+                      </p>
+                    </div>
+                  </motion.a>
+                </InkReveal>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -877,6 +923,7 @@ export default function HomePage({
             homePhoto1={homePhoto1}
             homePhoto2={homePhoto2}
             homePhoto3={homePhoto3}
+            homePhoto5={homePhoto5}
             onUploadRequest={onUploadRequest}
           />
 
@@ -954,51 +1001,56 @@ export default function HomePage({
           {/* Mobile: Scroll-Driven Asymmetric Vertical Shutter Stream */}
           <div className="md:hidden space-y-4">
             <ArchiveShutterCard
-              item={ARCHIVE_ITEMS[0]}
+              item={ARCHIVE_PHOTOS[0]}
               onNavigate={onNavigate}
               tiltFrom={-1.8}
               className="aspect-[16/11] w-full"
             />
             <div className="grid grid-cols-12 gap-3.5 items-start">
               <ArchiveShutterCard
-                item={ARCHIVE_ITEMS[1]}
+                item={ARCHIVE_PHOTOS[1]}
                 onNavigate={onNavigate}
                 tiltFrom={-2.4}
                 className="col-span-7 aspect-[4/5]"
               />
               <ArchiveShutterCard
-                item={ARCHIVE_ITEMS[2]}
+                item={ARCHIVE_PHOTOS[2]}
                 onNavigate={onNavigate}
                 tiltFrom={2.8}
                 className="col-span-5 aspect-[3/4] mt-8"
               />
             </div>
             <ArchiveShutterCard
-              item={ARCHIVE_ITEMS[3]}
+              item={ARCHIVE_PHOTOS[3]}
               onNavigate={onNavigate}
               tiltFrom={1.6}
               className="aspect-[16/10] w-full"
             />
           </div>
 
-          {/* Desktop/Tablet: Preserved Horizontal Gallery Teaser Strip */}
+          {/* Desktop/Tablet: Horizontal Gallery Teaser Strip (from src/data/homePhotos.js) */}
           <div className="hidden md:flex gap-4 overflow-x-auto no-scrollbar pb-2 snap-x">
-            {ARCHIVE_ITEMS.map((item) => (
+            {ARCHIVE_PHOTOS.map((item) => (
               <a
-                key={item.alt}
+                key={item.id}
                 href="#gallery"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('gallery');
                 }}
-                className="tactile shrink-0 w-60 sm:w-72 aspect-[4/3] rounded-2xl overflow-hidden border border-ink/10 snap-start group"
+                className="tactile relative shrink-0 w-60 sm:w-72 aspect-[4/3] rounded-2xl overflow-hidden border border-ink/10 bg-paper-soft snap-start group"
               >
                 <img
                   src={item.src}
                   alt={item.alt}
                   loading="lazy"
+                  onError={handlePhotoFallback(item.fallback)}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <span className="pointer-events-none absolute bottom-2.5 left-3 text-[11px] font-semibold text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  {item.alt}
+                </span>
               </a>
             ))}
           </div>
@@ -1006,54 +1058,113 @@ export default function HomePage({
       </div>
 
       {/* =========================================================
-          ACT 4 — THE CLIMAX (Dramatic Obsidian Ink Contrast Band)
+          ACT 4 — AARNA CLUB FROM VBIT + FOUNDER BACKING 4-GRID MATRIX
           ========================================================= */}
       <div className="grid-ink text-paper pt-20 sm:pt-28 pb-20 sm:pb-24 relative overflow-x-clip">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-          <InkReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-ochre mb-2">
-                04 // Eight Active Portfolios
+          {/* VBIT Overview + Campus Photo + Official College Redirect */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-12 sm:mb-14">
+            <InkReveal className="lg:col-span-7">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-vermilion mb-2.5">
+                04 // AARNA Club from VBIT
               </p>
-              <h2 className="font-sans font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-[-0.04em] leading-[0.95] text-paper">
-                One Club.{' '}
-                <span className="font-serif italic font-normal text-[1.08em]">
-                  Eight Wings.
+              <h2 className="font-sans font-extrabold text-3xl sm:text-5xl lg:text-[54px] tracking-[-0.04em] leading-[0.97] text-paper">
+                Built at{' '}
+                <span className="font-serif italic font-normal text-[1.12em]">
+                  VBIT Hyderabad.
                 </span>
               </h2>
-            </div>
-            <p className="text-sm text-ink-dark-muted max-w-xs leading-relaxed">
-              Tap any wing to jump straight to its Lead &amp; Co-Lead roster on the Team page.
-            </p>
-          </InkReveal>
+              <p className="text-sm sm:text-[15px] text-paper/76 mt-4 max-w-2xl leading-relaxed">
+                <strong className="text-paper">Vignana Bharathi Institute of Technology (VBIT)</strong>, Ghatkesar, is a UGC-Autonomous institution accredited by <strong className="text-paper">NAAC &lsquo;A&rsquo; Grade</strong> and <strong className="text-paper">NBA</strong>, approved by AICTE and affiliated to JNTUH. Emerging as a hub for engineering excellence, VBIT bridges industry-ready education with student-led innovation&mdash;where AARNA thrives under the CSBS &amp; MBA collaboration.
+              </p>
 
-          <div
-            id="home-wings-grid"
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-white/12 rounded-2xl overflow-hidden"
-          >
-            {wingsData.map((w, idx) => (
-              <InkReveal key={w.id} delay={idx * 0.035}>
+              <div className="mt-6 flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-paper/70">
+                <span className="px-3 py-1 rounded-full bg-white/[0.06] border border-white/12">UGC Autonomous</span>
+                <span className="px-3 py-1 rounded-full bg-white/[0.06] border border-white/12">NAAC &lsquo;A&rsquo; Grade</span>
+                <span className="px-3 py-1 rounded-full bg-white/[0.06] border border-white/12">NBA Accredited</span>
+                <span className="px-3 py-1 rounded-full bg-white/[0.06] border border-white/12">CSBS &times; MBA</span>
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <motion.a
+                  href={AARNA_VBIT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ y: -3, scale: 1.02 }}
+                  whileTap={{ scale: 0.96 }}
+                  transition={{ type: 'spring', stiffness: 360, damping: 22 }}
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-vermilion hover:bg-paper hover:text-ink text-white text-xs sm:text-sm font-semibold transition-colors shadow-[0_14px_30px_rgba(224,62,45,0.28)] whitespace-nowrap"
+                >
+                  <span>Know More About VBIT &amp; AARNA</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </motion.a>
                 <button
                   type="button"
-                  onClick={() => onJumpToTeamWing(w.id)}
-                  className="w-full h-full p-6 text-left border-r border-b border-white/12 bg-white/[0.02] hover:bg-white/[0.07] active:bg-white/[0.09] transition-colors group cursor-pointer"
+                  onClick={onOpenApply}
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-paper text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <div className="flex items-center justify-between text-[11px] font-bold tracking-[0.16em] tabular-nums text-vermilion mb-6">
-                    <span>{w.num}</span>
-                    <span className="text-paper/50 group-hover:text-paper group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
-                      &#8599;
-                    </span>
-                  </div>
-                  <h3 className="font-sans font-bold text-lg tracking-[-0.02em] text-paper">
-                    {w.name}
-                  </h3>
-                  <p className="text-xs text-ink-dark-muted mt-1">
-                    {w.lead.name} &amp; {w.coLead.name}
-                  </p>
+                  <span>Apply to Join</span>
+                  <span aria-hidden="true">&rarr;</span>
                 </button>
-              </InkReveal>
-            ))}
+              </div>
+            </InkReveal>
+
+            <InkReveal delay={0.1} className="lg:col-span-5">
+              <div className="relative p-2.5 bg-white/[0.05] rounded-[24px] border border-white/14 shadow-[0_24px_54px_rgba(0,0,0,0.42)]">
+                <div className="relative aspect-[16/11] rounded-[16px] overflow-hidden bg-black">
+                  <img
+                    src={VBIT_CAMPUS_PHOTO.src}
+                    alt={VBIT_CAMPUS_PHOTO.alt}
+                    loading="lazy"
+                    onError={handlePhotoFallback(VBIT_CAMPUS_PHOTO.fallback)}
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between gap-2">
+                    <div>
+                      <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#D4FF3F]">
+                        Ghatkesar &middot; Hyderabad
+                      </p>
+                      <p className="font-sans font-bold text-sm text-white leading-tight">
+                        VBIT Campus
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </InkReveal>
           </div>
+
+          {/* 4-Grid Cell Matrix — Founder Collaborations & ₹30–50K Backing */}
+          <InkReveal delay={0.12}>
+            <div
+              id="home-vbit-matrix"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-white/12 rounded-2xl overflow-hidden bg-white/[0.015]"
+            >
+              {VBIT_HIGHLIGHT_CELLS.map((cell, idx) => (
+                <div
+                  key={cell.label}
+                  className={`p-6 sm:p-7 text-left hover:bg-white/[0.045] transition-colors ${
+                    idx < 2 ? 'border-b lg:border-b-0 border-white/12' : idx === 2 ? 'border-b sm:border-b-0 border-white/12' : ''
+                  } ${
+                    idx === 0 || idx === 2 ? 'sm:border-r border-white/12' : ''
+                  } ${
+                    idx === 1 ? 'lg:border-r border-white/12' : ''
+                  }`}
+                >
+                  <p className={`font-serif italic text-[42px] sm:text-[48px] leading-none tracking-[-0.02em] tabular-nums ${cell.colorClass}`}>
+                    {cell.value}
+                  </p>
+                  <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-paper/75 mt-4">
+                    {cell.label}
+                  </p>
+                  <p className="text-xs text-ink-dark-muted mt-1.5 leading-relaxed">
+                    {cell.note}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </InkReveal>
         </div>
       </div>
       {/* Instagram & LinkedIn Showcase */}

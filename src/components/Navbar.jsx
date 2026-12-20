@@ -62,9 +62,17 @@ export default function Navbar({
               e.preventDefault();
               onNavigate('home');
             }}
-            className="font-sans font-extrabold text-xl tracking-[-0.045em] leading-none"
+            className="inline-flex items-center gap-2 font-sans font-extrabold text-xl tracking-[-0.045em] leading-none shrink-0"
           >
-            AARNA<span className="text-vermilion">.</span>
+            <img
+              src="/aarna-logo.png"
+              alt="AARNA logo"
+              className="w-7 h-7 object-contain shrink-0"
+              draggable={false}
+            />
+            <span>
+              AARNA<span className="text-vermilion">.</span>
+            </span>
           </a>
 
           <nav className="flex items-center gap-1 h-full" aria-label="Primary">
@@ -137,9 +145,17 @@ export default function Navbar({
               e.preventDefault();
               onNavigate('home');
             }}
-            className="font-sans font-extrabold text-[17px] tracking-[-0.045em] leading-none"
+            className="inline-flex items-center gap-1.5 font-sans font-extrabold text-[17px] tracking-[-0.045em] leading-none shrink-0"
           >
-            AARNA<span className="text-vermilion">.</span>
+            <img
+              src="/aarna-logo.png"
+              alt="AARNA logo"
+              className="w-6 h-6 object-contain shrink-0"
+              draggable={false}
+            />
+            <span>
+              AARNA<span className="text-vermilion">.</span>
+            </span>
           </a>
 
           <button
@@ -177,8 +193,16 @@ export default function Navbar({
           >
             {/* Top row */}
             <div className="flex items-center justify-between pb-4 border-b border-ink/10">
-              <span className="font-sans font-extrabold text-xl tracking-[-0.045em]">
-                AARNA<span className="text-vermilion">.</span>
+              <span className="inline-flex items-center gap-2 font-sans font-extrabold text-xl tracking-[-0.045em]">
+                <img
+                  src="/aarna-logo.png"
+                  alt="AARNA logo"
+                  className="w-7 h-7 object-contain shrink-0"
+                  draggable={false}
+                />
+                <span>
+                  AARNA<span className="text-vermilion">.</span>
+                </span>
               </span>
               <button
                 type="button"

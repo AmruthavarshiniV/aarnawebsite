@@ -96,7 +96,11 @@ export default function AdminPage({ onExit }) {
   }, [token, authHeaders]);
 
   useEffect(() => {
-    if (token) fetchInbox();
+    if (!token) return undefined;
+    const timer = window.setTimeout(() => {
+      fetchInbox();
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [token, fetchInbox]);
 
   const handleLogin = async (e) => {
