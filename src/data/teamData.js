@@ -11,8 +11,8 @@ const memberSlot = (seqId, name, role, filename, bio, legacyPhotoKey = null) => 
   legacyPhotoKey,
 });
 
-// 10 Sections • 46 Members Total (#001 – #046)
-// Headcounts: 1 + 3 + 6 + 6 + 5 + 4 + 6 + 6 + 4 + 5 = 46
+// 10 Sections • 45 Members Total (#001 – #045)
+// Headcounts: 1 + 3 + 5 + 6 + 6 + 4 + 4 + 6 + 6 + 4 = 45
 // Empty filename renders the clean silhouette frame until the photo is added.
 export const teamSectionsData = [
   {
@@ -73,9 +73,59 @@ export const teamSectionsData = [
     ],
   },
   {
-    id: 'design',
+    id: 'technical',
     num: '02',
     eyebrow: '02 // PORTFOLIO WING',
+    title: 'Technical Team',
+    filterLabel: 'Technical',
+    subtitle: '1 Lead, 1 Co-Lead, 3 OC Members',
+    rightLinkLabel: 'PORTFOLIO',
+    rightLinkType: 'portfolio',
+    portfolioId: 'technical',
+    members: [
+      memberSlot(
+        'MEMBER #005',
+        'B Shiva Sai',
+        'Technical Lead',
+        'Shiva sai- Technical Lead.jpeg',
+        'Leads web applications, studio tools, and technical mentoring across AARNA.',
+        'id-photo-technical-lead'
+      ),
+      memberSlot(
+        'MEMBER #006',
+        'Naseer',
+        'Technical Co-Lead',
+        'Naseer--colead Techinical.jpg',
+        'Supports frontend architecture, event portals, and developer workflows.',
+        'id-photo-technical-colead'
+      ),
+      memberSlot(
+        'MEMBER #007',
+        'Adhithya M',
+        'OC Member',
+        'Adhithya-Technical.jpg',
+        'Organizing committee member in the Technical Team.'
+      ),
+      memberSlot(
+        'MEMBER #008',
+        'Amruthavarshini Veldi',
+        'OC Member',
+        'Amruthavarshini Veldi_Tech.jpg',
+        'Organizing committee member in the Technical Team.'
+      ),
+      memberSlot(
+        'MEMBER #009',
+        'Karthik M',
+        'OC Member',
+        'karthik-Technical.jpg',
+        'Organizing committee member in the Technical Team.'
+      ),
+    ],
+  },
+  {
+    id: 'design',
+    num: '03',
+    eyebrow: '03 // PORTFOLIO WING',
     title: 'Designing Team',
     filterLabel: 'Designing',
     subtitle: '1 Lead, 1 Co-Lead, 4 OC Members',
@@ -84,7 +134,7 @@ export const teamSectionsData = [
     portfolioId: 'design',
     members: [
       memberSlot(
-        'MEMBER #005',
+        'MEMBER #010',
         'D Ravi Teja',
         'Designing Lead',
         'Ravi Teja Designing Lead.jpeg',
@@ -92,7 +142,7 @@ export const teamSectionsData = [
         'id-photo-design-lead'
       ),
       memberSlot(
-        'MEMBER #006',
+        'MEMBER #011',
         'E Likkitha',
         'Designing Co-Lead',
         'likkitha Designing Co-Lead.jpeg',
@@ -100,28 +150,28 @@ export const teamSectionsData = [
         'id-photo-design-colead'
       ),
       memberSlot(
-        'MEMBER #007',
+        'MEMBER #012',
         'Dharma Vardhan',
         'Designing Coordinator',
         'Dharma Vardhan-Designing coordinator.jpeg',
         'Coordinator in the Designing Team.'
       ),
       memberSlot(
-        'MEMBER #008',
+        'MEMBER #013',
         'K. Meghana',
         'OC Member',
         'meghana designing oc.jpeg',
         'Organizing committee member in the Designing Team.'
       ),
       memberSlot(
-        'MEMBER #009',
+        'MEMBER #014',
         'Sai Jesvanth',
         'OC Member',
         'SaiJesvanth-Designing.jpeg',
         'Organizing committee member in the Designing Team.'
       ),
       memberSlot(
-        'MEMBER #010',
+        'MEMBER #015',
         'Sathwik E',
         'OC Member',
         'Sathwik_Design.png',
@@ -131,8 +181,8 @@ export const teamSectionsData = [
   },
   {
     id: 'documentation',
-    num: '03',
-    eyebrow: '03 // PORTFOLIO WING',
+    num: '04',
+    eyebrow: '04 // PORTFOLIO WING',
     title: 'Documentation Team',
     filterLabel: 'Documentation',
     subtitle: '1 Lead, 1 Co-Lead, 4 OC Members',
@@ -141,7 +191,7 @@ export const teamSectionsData = [
     portfolioId: 'documentation',
     members: [
       memberSlot(
-        'MEMBER #011',
+        'MEMBER #016',
         'D Naveen Raj',
         'Documentation Lead',
         'naveen-documentation lead.jpeg',
@@ -149,7 +199,7 @@ export const teamSectionsData = [
         'id-photo-documentation-lead'
       ),
       memberSlot(
-        'MEMBER #012',
+        'MEMBER #017',
         'Deekshitha',
         'Documentation Co-Lead',
         'Deekshitha - Documentation Co lead.jpg',
@@ -157,28 +207,28 @@ export const teamSectionsData = [
         'id-photo-documentation-colead'
       ),
       memberSlot(
-        'MEMBER #013',
+        'MEMBER #018',
         'Darshan D',
         'OC Member',
         'Darshan-Documentation.jpg',
         'Organizing committee member in the Documentation Team.'
       ),
       memberSlot(
-        'MEMBER #014',
+        'MEMBER #019',
         'J. Abhinav',
         'OC Member',
         'J_Abhinav-Documentation.jpg',
         'Organizing committee member in the Documentation Team.'
       ),
       memberSlot(
-        'MEMBER #015',
+        'MEMBER #020',
         'Pallavi',
         'OC Member',
         'Pallavi-Documentation.jpg',
         'Organizing committee member in the Documentation Team.'
       ),
       memberSlot(
-        'MEMBER #016',
+        'MEMBER #021',
         'Sharanya Baranwal',
         'OC Member',
         'Sharanya Baranwal - Documentation.png',
@@ -188,17 +238,17 @@ export const teamSectionsData = [
   },
   {
     id: 'smp',
-    num: '04',
-    eyebrow: '04 // PORTFOLIO WING',
+    num: '05',
+    eyebrow: '05 // PORTFOLIO WING',
     title: 'SMP Team',
     filterLabel: 'SMP',
-    subtitle: '1 Lead, 1 Co-Lead, 3 OC Members',
+    subtitle: '1 Lead, 1 Co-Lead, 2 OC Members',
     rightLinkLabel: 'PORTFOLIO',
     rightLinkType: 'portfolio',
     portfolioId: 'smp',
     members: [
       memberSlot(
-        'MEMBER #017',
+        'MEMBER #022',
         'B Rejoy',
         'SMP Lead',
         'rejoy .jpeg',
@@ -206,7 +256,7 @@ export const teamSectionsData = [
         'id-photo-smp-lead'
       ),
       memberSlot(
-        'MEMBER #018',
+        'MEMBER #023',
         'A Kalyan',
         'SMP Co-Lead',
         'A.KALYAN - SMP CO-LEAD.jpg',
@@ -214,21 +264,14 @@ export const teamSectionsData = [
         'id-photo-smp-colead'
       ),
       memberSlot(
-        'MEMBER #019',
-        'Alekhya Ankani',
-        'OC Member',
-        'Alekhya Ankani_SMP.jpg',
-        'Organizing committee member in the SMP Team.'
-      ),
-      memberSlot(
-        'MEMBER #020',
+        'MEMBER #024',
         'Isaac Tony',
         'OC Member',
         'Isaac-SMP.jpg',
         'Organizing committee member in the SMP Team.'
       ),
       memberSlot(
-        'MEMBER #021',
+        'MEMBER #025',
         'Sisera',
         'OC Member',
         'Sisera - SMP.jpg',
@@ -238,8 +281,8 @@ export const teamSectionsData = [
   },
   {
     id: 'sponsorship',
-    num: '05',
-    eyebrow: '05 // PORTFOLIO WING',
+    num: '06',
+    eyebrow: '06 // PORTFOLIO WING',
     title: 'Sponsorship Team',
     filterLabel: 'Sponsorship',
     subtitle: '1 Lead, 1 Co-Lead, 2 OC Members',
@@ -248,28 +291,28 @@ export const teamSectionsData = [
     portfolioId: null,
     members: [
       memberSlot(
-        'MEMBER #022',
+        'MEMBER #026',
         'K Kruthi',
         'Sponsorship Lead',
         'Kruthi-sponsershiplead.jpeg',
         'Leads sponsor outreach, brand partnerships, and funding initiatives for AARNA.'
       ),
       memberSlot(
-        'MEMBER #023',
+        'MEMBER #027',
         'K Jyothsna',
         'Sponsorship Co-Lead',
         'Jyothsna_ Sponsorship.jpg',
         'Supports sponsorship decks, partner relations, and event collaborations.'
       ),
       memberSlot(
-        'MEMBER #024',
+        'MEMBER #028',
         'Mithun Teja',
         'OC Member',
         'Mithun teja(sponsorship).jpg',
         'Organizing committee member in the Sponsorship Team.'
       ),
       memberSlot(
-        'MEMBER #025',
+        'MEMBER #029',
         'Rohan',
         'OC Member',
         'Rohan-Sponsorship-oc.jpeg',
@@ -279,8 +322,8 @@ export const teamSectionsData = [
   },
   {
     id: 'hospitality',
-    num: '06',
-    eyebrow: '06 // PORTFOLIO WING',
+    num: '07',
+    eyebrow: '07 // PORTFOLIO WING',
     title: 'Hospitality Team',
     filterLabel: 'Hospitality',
     subtitle: '1 Lead, 1 Co-Lead, 4 OC Members',
@@ -289,7 +332,7 @@ export const teamSectionsData = [
     portfolioId: 'hospitality',
     members: [
       memberSlot(
-        'MEMBER #026',
+        'MEMBER #030',
         'Varsha Priya',
         'Hospitality Lead',
         'Varsha Priya Hospitality Lead.jpeg',
@@ -297,7 +340,7 @@ export const teamSectionsData = [
         'id-photo-hospitality-lead'
       ),
       memberSlot(
-        'MEMBER #027',
+        'MEMBER #031',
         'Kripa Patel',
         'Hospitality Co-Lead',
         'Kripa Patel - Hospitality Co-Lead.jpg',
@@ -305,28 +348,28 @@ export const teamSectionsData = [
         'id-photo-hospitality-colead'
       ),
       memberSlot(
-        'MEMBER #028',
+        'MEMBER #032',
         'Anushka Bhuvakar',
         'OC Member',
         'ANUSHKA BHUVAKAR -HOSPITALITY.jpg',
         'Organizing committee member in the Hospitality Team.'
       ),
       memberSlot(
-        'MEMBER #029',
+        'MEMBER #033',
         'M. Rutvika',
         'Hospitality Coordinator',
         'M. Rutvika- Hospitality Coordinator.jpg',
         'Coordinator in the Hospitality Team.'
       ),
       memberSlot(
-        'MEMBER #030',
+        'MEMBER #034',
         'Navya Sahithi',
         'OC Member',
         'NAVYA SAHITHI-HOSPITALITY.jpg',
         'Organizing committee member in the Hospitality Team.'
       ),
       memberSlot(
-        'MEMBER #031',
+        'MEMBER #035',
         'P. Harsha Teja',
         'OC Member',
         'p.harsha Teja -hospatality.png',
@@ -336,8 +379,8 @@ export const teamSectionsData = [
   },
   {
     id: 'marketing',
-    num: '07',
-    eyebrow: '07 // PORTFOLIO WING',
+    num: '08',
+    eyebrow: '08 // PORTFOLIO WING',
     title: 'Marketing Team',
     filterLabel: 'Marketing',
     subtitle: '1 Lead, 1 Co-Lead, 4 OC Members',
@@ -346,7 +389,7 @@ export const teamSectionsData = [
     portfolioId: 'marketing',
     members: [
       memberSlot(
-        'MEMBER #032',
+        'MEMBER #036',
         'Yashaswini',
         'Marketing Lead',
         'yashaswini_marketing.jpg',
@@ -354,7 +397,7 @@ export const teamSectionsData = [
         'id-photo-marketing-lead'
       ),
       memberSlot(
-        'MEMBER #033',
+        'MEMBER #037',
         'Srilaxmi Reddy Gujjula',
         'Marketing Co-Lead',
         'srilaxmi reddy gujjula-marketing.jpeg',
@@ -362,28 +405,28 @@ export const teamSectionsData = [
         'id-photo-marketing-colead'
       ),
       memberSlot(
-        'MEMBER #034',
+        'MEMBER #038',
         'Amogh P',
         'OC Member',
         'Amogh-Marketing.png',
         'Organizing committee member in the Marketing Team.'
       ),
       memberSlot(
-        'MEMBER #035',
+        'MEMBER #039',
         'Revathi A',
         'OC Member',
         'REVATHI-MARKETING.png',
         'Organizing committee member in the Marketing Team.'
       ),
       memberSlot(
-        'MEMBER #036',
+        'MEMBER #040',
         'Shruti K',
         'OC Member',
         'Shruti - Marketing.jpg',
         'Organizing committee member in the Marketing Team.'
       ),
       memberSlot(
-        'MEMBER #037',
+        'MEMBER #041',
         'Sreemayi Reddy',
         'OC Member',
         'sreemayi reddy - marketing.jpeg',
@@ -393,8 +436,8 @@ export const teamSectionsData = [
   },
   {
     id: 'production',
-    num: '08',
-    eyebrow: '08 // PORTFOLIO WING',
+    num: '09',
+    eyebrow: '09 // PORTFOLIO WING',
     title: 'Production Team',
     filterLabel: 'Production',
     subtitle: '1 Lead, 1 Co-Lead, 2 OC Members',
@@ -403,7 +446,7 @@ export const teamSectionsData = [
     portfolioId: 'production',
     members: [
       memberSlot(
-        'MEMBER #038',
+        'MEMBER #042',
         'E Pawan',
         'Production Lead',
         'pawan.jpeg',
@@ -411,7 +454,7 @@ export const teamSectionsData = [
         'id-photo-production-lead'
       ),
       memberSlot(
-        'MEMBER #039',
+        'MEMBER #043',
         'R Harshith',
         'Production Co-Lead',
         'Harshith production.jpeg',
@@ -419,68 +462,18 @@ export const teamSectionsData = [
         'id-photo-production-colead'
       ),
       memberSlot(
-        'MEMBER #040',
+        'MEMBER #044',
         'Ashwin Reddy',
         'OC Member',
         'ASHWIN REDDY-PRODUTION.jpg',
         'Organizing committee member in the Production Team.'
       ),
       memberSlot(
-        'MEMBER #041',
+        'MEMBER #045',
         'Deekshith',
         'OC Member',
         'Deekshith Production OC.jpeg',
         'Organizing committee member in the Production Team.'
-      ),
-    ],
-  },
-  {
-    id: 'technical',
-    num: '09',
-    eyebrow: '09 // PORTFOLIO WING',
-    title: 'Technical Team',
-    filterLabel: 'Technical',
-    subtitle: '1 Lead, 1 Co-Lead, 3 OC Members',
-    rightLinkLabel: 'PORTFOLIO',
-    rightLinkType: 'portfolio',
-    portfolioId: 'technical',
-    members: [
-      memberSlot(
-        'MEMBER #042',
-        'B Shiva Sai',
-        'Technical Lead',
-        'Shiva sai- Technical Lead.jpeg',
-        'Leads web applications, studio tools, and technical mentoring across AARNA.',
-        'id-photo-technical-lead'
-      ),
-      memberSlot(
-        'MEMBER #043',
-        'Naseer',
-        'Technical Co-Lead',
-        'Naseer--colead Techinical.jpg',
-        'Supports frontend architecture, event portals, and developer workflows.',
-        'id-photo-technical-colead'
-      ),
-      memberSlot(
-        'MEMBER #044',
-        'Adhithya M',
-        'OC Member',
-        'Adhithya-Technical.jpg',
-        'Organizing committee member in the Technical Team.'
-      ),
-      memberSlot(
-        'MEMBER #045',
-        'Amruthavarshini Veldi',
-        'OC Member',
-        'Amruthavarshini Veldi_Tech.jpg',
-        'Organizing committee member in the Technical Team.'
-      ),
-      memberSlot(
-        'MEMBER #046',
-        'Karthik M',
-        'OC Member',
-        'karthik-Technical.jpg',
-        'Organizing committee member in the Technical Team.'
       ),
     ],
   },

@@ -209,7 +209,7 @@ export default function TeamPage({
 
             <div className="flex items-end gap-2 lg:pb-2 self-start lg:self-end">
               <p className="font-hand italic text-xl sm:text-2xl text-[#b84a39] leading-tight">
-                1 Faculty Coordinator + 3 Core + 42 Wing Members
+                1 Faculty Coordinator + 3 Core + 41 Wing Members
               </p>
               <svg
                 className="w-6 h-6 text-[#b84a39] shrink-0 mb-0.5"
