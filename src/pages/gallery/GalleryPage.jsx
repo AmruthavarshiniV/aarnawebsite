@@ -1,15 +1,6 @@
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import InkReveal from '../../components/motion/InkReveal';
-
-const GALLERY_FILTERS = [
-  { id: 'All', label: 'All Moments' },
-  { id: 'Studio Sprints', label: 'Studio Sprints' },
-  { id: 'Design & UI', label: 'Design & UI' },
-  { id: 'Production', label: 'Production' },
-  { id: 'Events', label: 'Events' },
-  { id: 'Behind the Scenes', label: 'Behind the Scenes' },
-];
 
 /* Subtle scroll-linked zoom tile — works smoothly on both phone & desktop */
 function ScrollZoomTile({ item, aspectClass, onOpen }) {
@@ -75,33 +66,22 @@ const ASPECT_CYCLE = [
 
 export default function GalleryPage({
   galleryItems,
-  onAddGalleryPhotoRequest,
   onOpenLightbox,
   onNavigate,
 }) {
-  const [activeGalleryFilter, setActiveGalleryFilter] = useState('All');
-
   const indexedItems = useMemo(
     () => galleryItems.map((item, idx) => ({ ...item, origIdx: idx })),
     [galleryItems]
   );
 
-  const filtered = useMemo(
-    () =>
-      indexedItems.filter(
-        (item) => activeGalleryFilter === 'All' || item.cat === activeGalleryFilter
-      ),
-    [indexedItems, activeGalleryFilter]
-  );
-
-  // Split filmstrip rows evenly (handles community uploads gracefully too)
+  // Split filmstrip rows evenly
   const mid = Math.ceil(indexedItems.length / 2);
   const row1Base = indexedItems.slice(0, mid);
   const row2Base = indexedItems.slice(mid).length > 0 ? indexedItems.slice(mid) : row1Base;
 
-  // Columns for responsive staggered grid (2 mobile, 3 tablet, 5 desktop — matching reference!)
-  const desktopCols = useMemo(() => splitIntoColumns(filtered, 5), [filtered]);
-  const mobileCols = useMemo(() => splitIntoColumns(filtered, 2), [filtered]);
+  // Columns for responsive staggered grid (2 mobile, 5 desktop)
+  const desktopCols = useMemo(() => splitIntoColumns(indexedItems, 5), [indexedItems]);
+  const mobileCols = useMemo(() => splitIntoColumns(indexedItems, 2), [indexedItems]);
 
   const renderStripItem = (item, keySuffix) => (
     <button
@@ -144,45 +124,6 @@ export default function GalleryPage({
                 Motion.
               </span>
             </h1>
-            <button
-              type="button"
-              id="add-gallery-photo-btn"
-              onClick={() => {
-                setActiveGalleryFilter('All');
-                onAddGalleryPhotoRequest();
-              }}
-              className="tactile self-start md:self-auto px-5 py-3 rounded-full bg-ink hover:bg-vermilion text-paper text-xs font-semibold flex items-center gap-2 shadow-lg transition-colors cursor-pointer"
-            >
-              <span>+ Add Photo</span>
-            </button>
-          </div>
-
-          {/* Gallery Category Filters with layoutId pill */}
-          <div id="gallery-filter-bar" className="flex items-center gap-1.5 overflow-x-auto no-scrollbar mt-9 pb-1">
-            {GALLERY_FILTERS.map((f) => {
-              const act = activeGalleryFilter === f.id;
-              return (
-                <button
-                  key={f.id}
-                  type="button"
-                  onClick={() => setActiveGalleryFilter(f.id)}
-                  className={`relative shrink-0 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                    act
-                      ? 'text-paper'
-                      : 'text-ink-muted bg-paper-soft border border-ink/8 hover:text-ink'
-                  }`}
-                >
-                  {act && (
-                    <motion.span
-                      layoutId="gallery-filter-pill"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-ink"
-                    />
-                  )}
-                  <span className="relative z-10">{f.label}</span>
-                </button>
-              );
-            })}
           </div>
         </div>
       </div>
@@ -230,7 +171,7 @@ export default function GalleryPage({
           <InkReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10 sm:mb-14">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-ochre mb-2">
-                Community Wall &bull; {String(filtered.length).padStart(2, '0')} Photos
+                Community Wall &bull; {String(indexedItems.length).padStart(2, '0')} Photos
               </p>
               <h2 className="font-sans font-extrabold text-3xl sm:text-5xl tracking-[-0.035em] text-paper leading-[1.02]">
                 Moments worth{' '}
@@ -242,16 +183,9 @@ export default function GalleryPage({
             </p>
           </InkReveal>
 
-          {filtered.length === 0 ? (
+          {indexedItems.length === 0 ? (
             <div className="rounded-3xl border border-white/10 bg-white/[0.03] py-16 text-center">
-              <p className="text-sm text-paper/65">No photos in this category yet.</p>
-              <button
-                type="button"
-                onClick={() => setActiveGalleryFilter('All')}
-                className="mt-4 px-5 py-2 rounded-full bg-paper text-ink text-xs font-semibold cursor-pointer"
-              >
-                Show All Photos
-              </button>
+              <p className="text-sm text-paper/65">No photos available yet.</p>
             </div>
           ) : (
             <>

@@ -434,40 +434,6 @@
   }
 }
 
-#page-team .tp-upload-trigger {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 24px;
-  height: 24px;
-  border-radius: 9999px;
-  background: rgba(14, 14, 16, 0.82);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  opacity: 0.85;
-  transition: opacity 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
-  z-index: 5;
-}
-
-@media (hover: hover) {
-  #page-team .tp-badge-shell .tp-upload-trigger {
-    opacity: 0;
-  }
-  #page-team .tp-badge-shell:hover .tp-upload-trigger,
-  #page-team .tp-badge-shell:focus-within .tp-upload-trigger {
-    opacity: 1;
-  }
-}
-
-#page-team .tp-upload-trigger:hover {
-  background: #2563eb;
-  transform: scale(1.08);
-}
-
 /* Segmented Progress Footer */
 #page-team .tp-card-footer {
   padding: 10px 24px 16px;

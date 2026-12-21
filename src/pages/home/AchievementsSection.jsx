@@ -119,7 +119,7 @@ function AnimatedStatValue({ metric, isInView, delay = 0 }) {
 
   return (
     <p
-      className={`font-sans font-extrabold text-[32px] sm:text-[36px] lg:text-[38px] leading-none tracking-[-0.04em] tabular-nums whitespace-nowrap ${metric.colorClass}`}
+      className={`font-serif italic font-normal text-[38px] sm:text-[44px] lg:text-[46px] leading-none tracking-[-0.02em] tabular-nums whitespace-nowrap ${metric.colorClass}`}
     >
       {display}
     </p>
@@ -138,8 +138,11 @@ export default function AchievementsSection() {
             <p className="font-hand text-xl text-cobalt leading-none mb-1">
               milestones &amp; impact
             </p>
-            <h2 className="font-sans font-bold text-2xl sm:text-3xl tracking-[-0.03em] text-ink">
-              Achievements
+            <h2 className="font-sans font-extrabold text-3xl sm:text-4xl tracking-[-0.04em] leading-[1.02] text-ink">
+              Our{' '}
+              <span className="font-serif italic font-normal text-[1.12em]">
+                Achievements.
+              </span>
             </h2>
           </div>
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
@@ -162,7 +165,7 @@ export default function AchievementsSection() {
                     {item.num} &bull; {item.tag}
                   </span>
                 </div>
-                <h3 className="font-sans font-extrabold text-xl sm:text-[22px] tracking-[-0.03em] text-ink leading-[1.15]">
+                <h3 className="font-serif italic font-normal text-2xl sm:text-[26px] tracking-[-0.015em] text-ink leading-[1.12]">
                   {item.title}
                 </h3>
                 <p className="text-xs sm:text-[13.5px] text-ink-muted mt-2.5 leading-relaxed">

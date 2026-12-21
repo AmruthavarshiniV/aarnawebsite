@@ -130,8 +130,6 @@ export default function TeamPage({
   activeTeamFilter,
   setActiveTeamFilter,
   highlightedWingId,
-  photoOverrides,
-  onUploadRequest,
   onJumpToPortfolioWing,
   onOpenApply,
 }) {
@@ -159,11 +157,10 @@ export default function TeamPage({
   const handleRightLinkClick = (section) => {
     if (section.rightLinkType === 'faculty') {
       const m = section.members[0];
-      const photoId = m.legacyPhotoKey || `tp-photo-${section.id}-${m.id.replace(/\D+/g, '')}`;
       setSelectedMember({
         section,
         member: m,
-        photoSrc: photoOverrides?.[photoId] || m.photoUrl,
+        photoSrc: m.photoUrl,
       });
       return;
     }
@@ -176,7 +173,7 @@ export default function TeamPage({
     window.location.hash = 'portfolios';
   };
 
-  const groupPhoto = photoOverrides?.['team-group-photo'] || teamGroupPhotoDefault;
+  const groupPhoto = teamGroupPhotoDefault;
   const wingCount = teamSectionsData.filter((s) => s.eyebrow.includes('PORTFOLIO WING')).length;
 
   return (
@@ -268,8 +265,6 @@ export default function TeamPage({
                 key={section.id}
                 section={section}
                 isHighlighted={highlightedWingId === section.id}
-                photoOverrides={photoOverrides}
-                onUploadRequest={onUploadRequest}
                 onSelectMember={handleSelectMember}
                 onRightLinkClick={handleRightLinkClick}
               />
@@ -295,7 +290,7 @@ export default function TeamPage({
                 </h2>
               </div>
               <p className="font-hand text-2xl text-paper/75 leading-none">
-                swap in our real group photo anytime &#8600;
+                {totalTeamMembers} creators across {wingCount} wings
               </p>
             </div>
 
@@ -316,17 +311,6 @@ export default function TeamPage({
                     {totalTeamMembers} creators building across campus.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => onUploadRequest('team-group-photo')}
-                  className="px-4 py-2 rounded-full bg-paper/92 hover:bg-vermilion hover:text-white text-ink text-xs font-semibold transition-colors flex items-center gap-2 cursor-pointer"
-                >
-                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                    <circle cx="12" cy="13" r="4" />
-                  </svg>
-                  Upload Team Photo
-                </button>
               </div>
             </div>
           </InkReveal>

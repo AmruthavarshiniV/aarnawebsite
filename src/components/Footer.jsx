@@ -28,16 +28,62 @@ export default function Footer({ onNavigate, onOpenApply }) {
   }, []);
 
   const navLinks = [
-    { label: 'Home', route: 'home' },
-    { label: 'Team', route: 'team' },
-    { label: 'Events', route: 'events' },
-    { label: 'Portfolios', route: 'portfolios' },
-    { label: 'Gallery', route: 'gallery' },
+    { num: '01', label: 'Home', route: 'home' },
+    { num: '02', label: 'Team', route: 'team' },
+    { num: '03', label: 'Events', route: 'events' },
+    { num: '04', label: 'Portfolios', route: 'portfolios' },
+    { num: '05', label: 'Gallery', route: 'gallery' },
   ];
 
-  const socialLinks = [
-    { label: 'Instagram', href: 'https://www.instagram.com/aarna.vbit/' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/aarna-vbit/' },
+  const connectLinks = [
+    {
+      label: 'Instagram',
+      detail: '@aarna.vbit',
+      href: 'https://www.instagram.com/aarna.vbit/',
+      external: true,
+      icon: (
+        <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      ),
+    },
+    {
+      label: 'LinkedIn',
+      detail: 'AARNA VBIT',
+      href: 'https://www.linkedin.com/company/aarna-vbit/',
+      external: true,
+      icon: (
+        <svg className="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+        </svg>
+      ),
+    },
+    {
+      label: 'Email',
+      detail: 'aarnatechnicalteam@gmail.com',
+      href: 'mailto:aarnatechnicalteam@gmail.com',
+      external: false,
+      icon: (
+        <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="3" />
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+        </svg>
+      ),
+    },
+    {
+      label: 'Official Site',
+      detail: 'vbithyd.ac.in/aarna',
+      href: 'https://vbithyd.ac.in/aarna/',
+      external: true,
+      icon: (
+        <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        </svg>
+      ),
+    },
   ];
 
   return (
@@ -80,47 +126,102 @@ export default function Footer({ onNavigate, onOpenApply }) {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 text-xs sm:text-sm font-medium text-paper/75 pt-8">
-          {navLinks.map((item) => (
-            <a
-              key={item.route}
-              href={`#${item.route}`}
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate(item.route);
-              }}
-              className="hover:text-paper transition-colors"
-            >
-              {item.label}
-            </a>
-          ))}
-          <span className="text-white/20" aria-hidden="true">|</span>
-          {socialLinks.map((s) => (
-            <a
-              key={s.label}
-              href={s.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-vermilion transition-colors"
-            >
-              {s.label}
-            </a>
-          ))}
+        {/* Organized Footer Columns */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 py-9 mt-8 border-y border-white/10 text-left">
+          {/* 1. Studio Summary & Social Icon Row */}
+          <div className="sm:col-span-2 lg:col-span-5 flex flex-col justify-between gap-5">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-ochre mb-2">
+                Creative Collective &bull; VBIT
+              </p>
+              <p className="text-sm text-paper/75 leading-relaxed max-w-sm">
+                A student-led creative studio and freelancing platform at VBIT Hyderabad, empowering builders, designers, and storytellers to turn passion into profits.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2.5" aria-label="Social and contact shortcuts">
+              {connectLinks.map((item) => (
+                <a
+                  key={`icon-${item.label}`}
+                  href={item.href}
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener noreferrer' : undefined}
+                  aria-label={`${item.label}: ${item.detail}`}
+                  className="w-10 h-10 rounded-full border border-white/15 bg-white/[0.05] text-paper/85 hover:bg-vermilion hover:border-vermilion hover:text-white flex items-center justify-center transition-colors"
+                >
+                  {item.icon}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* 2. Ordered Navigation Links */}
+          <nav className="lg:col-span-3" aria-label="Footer">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-paper/45 mb-3.5">
+              Navigation
+            </p>
+            <ul className="space-y-2.5">
+              {navLinks.map((item) => (
+                <li key={item.route}>
+                  <a
+                    href={`#${item.route}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(item.route);
+                    }}
+                    className="group inline-flex items-center gap-2.5 text-sm font-medium text-paper/75 hover:text-paper transition-colors"
+                  >
+                    <span className="text-[10px] font-bold text-paper/35 group-hover:text-vermilion tabular-nums transition-colors">
+                      {item.num}
+                    </span>
+                    <span>{item.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* 3. Connect & Technical Contact */}
+          <div className="lg:col-span-4">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-paper/45 mb-3.5">
+              Connect &amp; Reach
+            </p>
+            <ul className="space-y-3">
+              {connectLinks.map((item) => (
+                <li key={`link-${item.label}`}>
+                  <a
+                    href={item.href}
+                    target={item.external ? '_blank' : undefined}
+                    rel={item.external ? 'noopener noreferrer' : undefined}
+                    className="group flex items-center gap-3 text-sm text-paper/75 hover:text-paper transition-colors"
+                  >
+                    <span className="w-8 h-8 rounded-lg bg-white/[0.06] border border-white/10 text-paper/80 group-hover:text-vermilion group-hover:border-vermilion/40 flex items-center justify-center shrink-0 transition-colors">
+                      {item.icon}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-paper/45">
+                        {item.label}
+                      </span>
+                      <span className="block text-xs sm:text-sm font-medium text-paper/85 group-hover:text-vermilion truncate transition-colors">
+                        {item.detail}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        <p className="text-xs sm:text-sm text-paper/65 mt-6">
-          Facing an issue or bug? Reach our technical team at{' '}
-          <a
-            href="mailto:aarnatechnicalteam@gmail.com"
-            className="text-paper font-semibold underline decoration-white/30 underline-offset-4 hover:text-vermilion hover:decoration-vermilion transition-colors break-all"
-          >
-            aarnatechnicalteam@gmail.com
-          </a>
-        </p>
-
-        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-paper/40 mt-4">
-          AARNA College Creative Studio &copy; 2026 &mdash; Turning Passion into Profits
-        </p>
+        {/* Bottom Copyright & Location Row */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/45">
+          <p>
+            AARNA College Creative Studio &copy; 2026 &mdash; Turning Passion into Profits
+          </p>
+          <p>
+            VBIT &bull; Ghatkesar, Hyderabad
+          </p>
+        </div>
       </div>
     </footer>
   );

@@ -34,8 +34,8 @@ const HERO_CARDS_LEFT = [
     restRotate: -6,
     burstFrom: { x: 320, y: 175, rotate: -18, scale: 0.28 },
     scrollTo: { x: -58, y: -135, rotate: -9 },
-    posClass: 'top-3 left-4 xl:left-6 w-[158px] lg:w-[170px] xl:w-[206px]',
-    noteClass: 'top-5 left-[226px] xl:left-[238px]',
+    posClass: 'top-3 left-4 xl:left-6 w-[176px] lg:w-[192px] xl:w-[232px]',
+    noteClass: 'top-5 left-[226px] xl:left-[264px]',
     arrowFlip: false,
     delay: 0.22,
   },
@@ -51,9 +51,9 @@ const HERO_CARDS_LEFT = [
     restRotate: 4,
     burstFrom: { x: 280, y: 18, rotate: 16, scale: 0.24 },
     scrollTo: { x: -42, y: -88, rotate: 7 },
-    posClass: 'top-[37%] left-6 xl:left-16 w-[150px] lg:w-[164px] xl:w-[194px]',
-    noteClass: 'top-[58%] left-[170px] xl:left-[238px]',
-    arrowFlip: false,
+    posClass: 'top-[35%] left-4 xl:left-6 w-[170px] lg:w-[184px] xl:w-[216px]',
+    noteClass: 'top-[55%] left-8 xl:left-14',
+    arrowFlip: true,
     delay: 0.3,
   },
   {
@@ -68,8 +68,8 @@ const HERO_CARDS_LEFT = [
     restRotate: -3.5,
     burstFrom: { x: 310, y: -165, rotate: -15, scale: 0.28 },
     scrollTo: { x: -64, y: -48, rotate: -8 },
-    posClass: 'bottom-6 left-4 xl:left-8 w-[158px] lg:w-[170px] xl:w-[206px]',
-    noteClass: 'bottom-10 left-[184px] xl:left-[238px]',
+    posClass: 'bottom-6 left-4 xl:left-8 w-[176px] lg:w-[192px] xl:w-[232px]',
+    noteClass: 'bottom-6 left-[198px] xl:left-[264px]',
     arrowFlip: true,
     delay: 0.38,
   },
@@ -89,8 +89,8 @@ const HERO_CARDS_RIGHT = [
     restRotate: 5.5,
     burstFrom: { x: -320, y: 175, rotate: 18, scale: 0.28 },
     scrollTo: { x: 58, y: -135, rotate: 9 },
-    posClass: 'top-3 right-5 xl:right-6 w-[110px] lg:w-[116px] xl:w-[136px]',
-    noteClass: 'top-5 right-[142px] xl:right-[172px] text-right',
+    posClass: 'top-3 right-5 xl:right-6 w-[124px] lg:w-[132px] xl:w-[156px]',
+    noteClass: 'top-5 right-[156px] xl:right-[190px] text-right',
     arrowFlip: false,
     delay: 0.25,
   },
@@ -106,9 +106,9 @@ const HERO_CARDS_RIGHT = [
     restRotate: -3.5,
     burstFrom: { x: -280, y: 18, rotate: -16, scale: 0.24 },
     scrollTo: { x: 42, y: -88, rotate: -7 },
-    posClass: 'top-[42%] right-6 xl:right-14 w-[154px] lg:w-[166px] xl:w-[194px]',
-    noteClass: 'top-[62%] right-[190px] xl:right-[236px] text-right',
-    arrowFlip: false,
+    posClass: 'top-[40%] right-4 xl:right-6 w-[174px] lg:w-[186px] xl:w-[218px]',
+    noteClass: 'top-[63.5%] right-8 xl:right-12 text-right',
+    arrowFlip: true,
     delay: 0.33,
   },
   {
@@ -124,8 +124,8 @@ const HERO_CARDS_RIGHT = [
     restRotate: 3.5,
     burstFrom: { x: -310, y: -165, rotate: 15, scale: 0.28 },
     scrollTo: { x: 64, y: -48, rotate: 8 },
-    posClass: 'bottom-4 right-4 xl:right-8 w-[156px] lg:w-[166px] xl:w-[198px]',
-    noteClass: 'bottom-10 right-[184px] xl:right-[232px] text-right',
+    posClass: 'bottom-4 right-4 xl:right-8 w-[174px] lg:w-[188px] xl:w-[226px]',
+    noteClass: 'bottom-4 right-[200px] xl:right-[258px] text-right',
     arrowFlip: true,
     delay: 0.41,
   },
@@ -428,7 +428,6 @@ function MarqueeStrip({ marqueeRef }) {
 
 export default function HomePage({
   introReady = true,
-  photoOverrides,
   onNavigate,
   onOpenApply,
   onJumpToTeamWing,
@@ -504,9 +503,9 @@ export default function HomePage({
     document.getElementById('home-showcase')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const homePhoto1 = photoOverrides['home-photo-1'] || JOURNEY_PHOTOS.spark.src;
-  const homePhoto3 = photoOverrides['home-photo-3'] || JOURNEY_PHOTOS.craft.src;
-  const homePhoto5 = photoOverrides['home-photo-5'] || JOURNEY_PHOTOS.today.src;
+  const homePhoto1 = JOURNEY_PHOTOS.spark.src;
+  const homePhoto3 = JOURNEY_PHOTOS.craft.src;
+  const homePhoto5 = JOURNEY_PHOTOS.today.src;
 
   const mobileLeftCards = [HERO_CARDS_LEFT[0], HERO_CARDS_RIGHT[0], HERO_CARDS_LEFT[2]];
   const mobileRightCards = [HERO_CARDS_LEFT[1], HERO_CARDS_RIGHT[1], HERO_CARDS_RIGHT[2]];
@@ -522,14 +521,14 @@ export default function HomePage({
         onPointerLeave={handleHeroPointerLeave}
         className="grid-paper relative pt-22 sm:pt-26 pb-8 lg:min-h-[calc(100svh-8px)] flex flex-col justify-between overflow-x-clip"
       >
-        <div className="max-w-[1440px] w-full min-w-0 mx-auto px-4 sm:px-6 relative flex-1 flex flex-col justify-center lg:min-h-[600px] xl:min-h-[650px]">
+        <div className="max-w-[1440px] w-full min-w-0 mx-auto px-4 sm:px-6 relative flex-1 flex flex-col justify-center lg:min-h-[640px] xl:min-h-[690px]">
           {/* DESKTOP 6 TILTED POLAROID CARDS — start BEHIND quote (z-10), burst outward on refresh, pop to front on hover (z-40)! */}
           <div className="hidden lg:block pointer-events-none">
             {HERO_CARDS_LEFT.map((card) => (
               <div key={card.id}>
                 <BurstCollageCard
                   card={card}
-                  src={photoOverrides[card.id] || card.defaultImg}
+                  src={card.defaultImg}
                   onOpen={() => handleCardAction(card)}
                   scrollProgress={heroScroll}
                   cursorX={springPX}
@@ -552,7 +551,7 @@ export default function HomePage({
               <div key={card.id}>
                 <BurstCollageCard
                   card={card}
-                  src={photoOverrides[card.id] || card.defaultImg}
+                  src={card.defaultImg}
                   onOpen={() => handleCardAction(card)}
                   scrollProgress={heroScroll}
                   cursorX={negSpringPX}
@@ -702,7 +701,7 @@ export default function HomePage({
                     <div key={card.id} className="flex flex-col items-center gap-2 min-w-0">
                       <CollagePolaroid
                         card={{ ...card, restRotate: i % 2 === 0 ? -2.2 : 1.6 }}
-                        src={photoOverrides[card.id] || card.defaultImg}
+                        src={card.defaultImg}
                         onOpen={() => handleCardAction(card)}
                         index={i * 2}
                         introReady={introReady}
@@ -723,7 +722,7 @@ export default function HomePage({
                     <div key={card.id} className="flex flex-col items-center gap-2 min-w-0">
                       <CollagePolaroid
                         card={{ ...card, restRotate: i % 2 === 0 ? 2.1 : -1.8 }}
-                        src={photoOverrides[card.id] || card.defaultImg}
+                        src={card.defaultImg}
                         onOpen={() => handleCardAction(card)}
                         index={i * 2 + 1}
                         introReady={introReady}
@@ -781,11 +780,7 @@ export default function HomePage({
                 />
                 <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-10">
                   <div className="max-w-2xl">
-                    <div className="flex flex-wrap items-center gap-2.5 mb-3">
-                      <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/12 text-[10px] font-bold uppercase tracking-[0.18em] text-[#D4FF3F]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#D4FF3F]" />
-                        Official Club &bull; VBIT
-                      </span>
+                    <div className="mb-3">
                       <span className="font-hand text-xl text-ochre leading-none">
                         &ldquo;Turning Passions into Profits&rdquo;
                       </span>
@@ -1074,9 +1069,7 @@ export default function HomePage({
         </div>
       </div>
       {/* Instagram & LinkedIn Showcase */}
-      <SocialCircleSection
-        photoOverrides={photoOverrides}
-      />
+      <SocialCircleSection />
 
       {/* Creative VBIT Campus Google Map — right before the AARNA. footer wordmark */}
       <CampusMapSection />

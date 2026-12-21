@@ -35,8 +35,6 @@ export default function App() {
   const [activePortfolioFilter, setActivePortfolioFilter] = useState('All');
   const [highlightedWingId, setHighlightedWingId] = useState(null);
 
-  const [photoOverrides, setPhotoOverrides] = useState({});
-  const [galleryItems, setGalleryItems] = useState(galleryPhotos);
   const [activeModal, setActiveModal] = useState(null);
   const [introReady, setIntroReady] = useState(false);
   const [toast, setToast] = useState({ message: 'Updated ✓', visible: false });
@@ -49,9 +47,6 @@ export default function App() {
   const scaleX = useSpring(scrollYProgress, { stiffness: 160, damping: 28, restDelta: 0.001 });
 
   const marqueeRef = useRef(null);
-  const globalPhotoInputRef = useRef(null);
-  const galleryAddInputRef = useRef(null);
-  const uploadTargetIdRef = useRef(null);
   const toastTimerRef = useRef(null);
   const marqueeStateRef = useRef({ x: 0, lastScrollY: 0, scrollVel: 0 });
 
@@ -230,55 +225,16 @@ export default function App() {
     [navigateTo]
   );
 
-  const handleUploadRequest = useCallback((targetId) => {
-    uploadTargetIdRef.current = targetId;
-    globalPhotoInputRef.current?.click();
-  }, []);
-
-  const handleGlobalPhotoChange = (e) => {
-    const file = e.target.files?.[0];
-    const targetId = uploadTargetIdRef.current;
-    if (!file || !targetId) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      setPhotoOverrides((prev) => ({ ...prev, [targetId]: ev.target.result }));
-      showToast('Photo updated ✓');
-    };
-    reader.readAsDataURL(file);
-    e.target.value = '';
-  };
-
-  const handleGalleryAddChange = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      setGalleryItems((prev) => [
-        {
-          title: 'Community Upload',
-          cat: 'Behind the Scenes',
-          wingId: 'core',
-          wingName: 'Core Team',
-          img: ev.target.result,
-        },
-        ...prev,
-      ]);
-      showToast('Photo added to Gallery ✓');
-    };
-    reader.readAsDataURL(file);
-    e.target.value = '';
-  };
-
   const handleChangeLightboxIndex = useCallback(
     (delta) => {
       setActiveModal((prev) => {
         if (!prev || prev.type !== 'lightbox') return prev;
-        const len = galleryItems.length;
+        const len = galleryPhotos.length;
         const nextIdx = (((prev.idx + delta) % len) + len) % len;
         return { type: 'lightbox', idx: nextIdx };
       });
     },
-    [galleryItems.length]
+    []
   );
 
   const handleRevealStart = useCallback(() => {
@@ -308,24 +264,6 @@ export default function App() {
       {/* Top Scroll Progress Hairline */}
       <motion.div id="scroll-beam" style={{ scaleX }} aria-hidden="true" />
 
-      {/* Hidden Local Photo Upload Inputs */}
-      <input
-        type="file"
-        id="global-photo-input"
-        ref={globalPhotoInputRef}
-        onChange={handleGlobalPhotoChange}
-        accept="image/*"
-        className="hidden"
-      />
-      <input
-        type="file"
-        id="gallery-add-input"
-        ref={galleryAddInputRef}
-        onChange={handleGalleryAddChange}
-        accept="image/*"
-        className="hidden"
-      />
-
       <Navbar
         activeRoute={activeRoute}
         isDarkNav={isDarkNav}
@@ -339,7 +277,6 @@ export default function App() {
         {activeRoute === 'home' && (
           <HomePage
             introReady={introReady}
-            photoOverrides={photoOverrides}
             onNavigate={navigateTo}
             onOpenApply={() => setActiveModal({ type: 'apply' })}
             onJumpToTeamWing={jumpToTeamWing}
@@ -353,8 +290,6 @@ export default function App() {
             activeTeamFilter={activeTeamFilter}
             setActiveTeamFilter={setActiveTeamFilter}
             highlightedWingId={highlightedWingId}
-            photoOverrides={photoOverrides}
-            onUploadRequest={handleUploadRequest}
             onOpenMember={(wingId, pos) => setActiveModal({ type: 'member', wingId, pos })}
             onJumpToPortfolioWing={jumpToPortfolioWing}
             onOpenApply={() => setActiveModal({ type: 'apply' })}
@@ -363,8 +298,6 @@ export default function App() {
 
         {activeRoute === 'events' && (
           <EventsPage
-            photoOverrides={photoOverrides}
-            onUploadRequest={handleUploadRequest}
             onOpenEvent={(eventId) => setActiveModal({ type: 'event', eventId })}
             onOpenRecap={(idx) => setActiveModal({ type: 'recap', idx })}
           />
@@ -381,8 +314,7 @@ export default function App() {
 
         {activeRoute === 'gallery' && (
           <GalleryPage
-            galleryItems={galleryItems}
-            onAddGalleryPhotoRequest={() => galleryAddInputRef.current?.click()}
+            galleryItems={galleryPhotos}
             onOpenLightbox={(idx) => setActiveModal({ type: 'lightbox', idx })}
             onNavigate={navigateTo}
           />
@@ -410,8 +342,7 @@ export default function App() {
         onJumpToPortfolioWing={jumpToPortfolioWing}
         onJumpToTeamWing={jumpToTeamWing}
         onOpenConnect={(ideaId) => setActiveModal({ type: 'connect', ideaId })}
-        galleryItems={galleryItems}
-        photoOverrides={photoOverrides}
+        galleryItems={galleryPhotos}
         onChangeLightboxIndex={handleChangeLightboxIndex}
       />
     </MotionConfig>

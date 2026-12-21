@@ -7,8 +7,6 @@ const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 export default function TeamSectionCard({
   section,
   isHighlighted,
-  photoOverrides,
-  onUploadRequest,
   onSelectMember,
   onRightLinkClick,
 }) {
@@ -370,7 +368,7 @@ export default function TeamSectionCard({
           >
             {section.members.map((member, idx) => {
               const photoId = member.legacyPhotoKey || `tp-photo-${section.id}-${member.id.replace(/\D+/g, '')}`;
-              const photoSrc = photoOverrides?.[photoId] || member.photoUrl;
+              const photoSrc = member.photoUrl;
 
               return (
                 <div
@@ -383,7 +381,6 @@ export default function TeamSectionCard({
                     photoId={photoId}
                     photoSrc={photoSrc}
                     onSelect={(m, src) => onSelectMember(section, m, src)}
-                    onUploadRequest={onUploadRequest}
                   />
                 </div>
               );

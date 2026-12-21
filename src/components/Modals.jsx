@@ -72,7 +72,6 @@ export default function Modals({
   onJumpToTeamWing,
   onOpenConnect,
   galleryItems,
-  photoOverrides,
   onChangeLightboxIndex,
 }) {
   const [applySubmitted, setApplySubmitted] = useState(false);
@@ -120,9 +119,7 @@ export default function Modals({
       : memberWing.coLead
     : null;
   const memberPhoto =
-    memberWing && memberPerson
-      ? photoOverrides[`id-photo-${memberWing.id}-${activeModal.pos}`] || memberPerson.img
-      : '';
+    memberWing && memberPerson ? memberPerson.img : '';
 
   const detailWing = isWingOpen
     ? wingsData.find((w) => w.id === activeModal.wingId)
@@ -138,9 +135,7 @@ export default function Modals({
 
   const recapEvent = isRecapOpen ? pastEventsData[activeModal.idx] : null;
   const recapPhoto =
-    isRecapOpen && recapEvent
-      ? photoOverrides[`past-ev-img-${activeModal.idx}`] || recapEvent.img
-      : '';
+    isRecapOpen && recapEvent ? recapEvent.img : '';
 
   const lbItem =
     isLightboxOpen && galleryItems.length > 0

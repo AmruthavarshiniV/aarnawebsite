@@ -68,18 +68,7 @@ const IG_POSTS = [
   },
 ];
 
-function PostArtwork({ post, overrideSrc }) {
-  if (overrideSrc) {
-    return (
-      <img
-        id={post.id}
-        src={overrideSrc}
-        alt={post.caption}
-        className="w-full h-full object-cover"
-      />
-    );
-  }
-
+function PostArtwork({ post }) {
   if (post.variant === 'crew') {
     return (
       <div className="relative w-full h-full bg-[#141418] text-white overflow-hidden">
@@ -218,29 +207,76 @@ function PostArtwork({ post, overrideSrc }) {
   );
 }
 
-function IgCard({ post, overrideSrc, scrollProgress, isMobile = false, idx = 0 }) {
+function IgCard({ post, scrollProgress, isMobile = false }) {
   const scrollY = useTransform(scrollProgress, [0, 1], post.scrollRangeY);
   const scrollRot = useTransform(scrollProgress, [0, 1], post.scrollRotate);
-  const mobileTilts = [-2.2, 2, 1.8, -2];
-  const mobileTilt = mobileTilts[idx] ?? 0;
-  const mobileRot = useTransform(
-    scrollProgress,
-    [0, 0.5, 1],
-    [mobileTilt * 1.45, mobileTilt, mobileTilt * 0.4]
-  );
+
+  if (isMobile) {
+    return (
+      <motion.a
+        href={SOCIAL_LINKS.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        initial={{ opacity: 0, y: 14, scale: 0.96 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.15 }}
+        whileTap={{ scale: 0.97 }}
+        transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+        className="photo-slot group block rounded-[14px] overflow-hidden bg-[#141418] text-white border border-white/12 shadow-lg cursor-pointer"
+      >
+        {/* Mini Instagram Post Header */}
+        <div className="px-2 py-1.5 flex items-center justify-between gap-1 bg-[#141418]">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <span className="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-[#D4FF3F] via-vermilion to-cobalt flex items-center justify-center text-[6.5px] font-black text-ink shrink-0">
+              A
+            </span>
+            <p className="text-[8px] font-bold text-white truncate">{post.handle}</p>
+          </div>
+          <span className="text-white/50 text-[10px] leading-none" aria-hidden="true">&#8942;</span>
+        </div>
+
+        {/* Square Poster */}
+        <div className="relative aspect-[4/4.2] overflow-hidden bg-black">
+          <PostArtwork post={post} />
+        </div>
+
+        {/* Mini Instagram Action Bar */}
+        <div className="px-2 py-1.5 bg-[#141418]">
+          <div className="flex items-center justify-between text-white/85">
+            <div className="flex items-center gap-2 text-[8.5px] font-semibold">
+              <span className="inline-flex items-center gap-0.5">
+                <svg className="w-2.5 h-2.5 text-vermilion fill-vermilion" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+                {post.likes}
+              </span>
+              <span className="inline-flex items-center gap-0.5 text-white/65">
+                <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+                {post.comments}
+              </span>
+            </div>
+            <svg className="w-2.5 h-2.5 text-white/60" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+            </svg>
+          </div>
+          <p className="text-[7px] text-white/65 mt-1 line-clamp-1">
+            {post.caption}
+          </p>
+        </div>
+      </motion.a>
+    );
+  }
 
   return (
     <motion.div
-      style={isMobile ? { rotate: mobileRot } : { y: scrollY, rotate: scrollRot }}
-      className={
-        isMobile
-          ? 'w-full min-w-0'
-          : `pointer-events-auto lg:absolute z-10 hover:z-40 ${post.desktopPos}`
-      }
+      style={{ y: scrollY, rotate: scrollRot }}
+      className={`pointer-events-auto lg:absolute z-10 hover:z-40 ${post.desktopPos}`}
     >
       <motion.div
-        initial={{ opacity: 0, y: 24, rotate: isMobile ? mobileTilt * 1.3 : post.restRotate * 1.25 }}
-        whileInView={{ opacity: 1, y: 0, rotate: isMobile ? 0 : post.restRotate }}
+        initial={{ opacity: 0, y: 24, rotate: post.restRotate * 1.25 }}
+        whileInView={{ opacity: 1, y: 0, rotate: post.restRotate }}
         viewport={{ once: true, amount: 0.15 }}
         whileHover={{ rotate: 0, scale: 1.06, y: -14 }}
         whileTap={{ scale: 0.96, rotate: 0, y: -4 }}
@@ -261,9 +297,9 @@ function IgCard({ post, overrideSrc, scrollProgress, isMobile = false, idx = 0 }
           <span className="text-white/55 text-xs leading-none" aria-hidden="true">&#8942;</span>
         </div>
 
-        {/* Square Poster / Uploaded IG Screenshot */}
+        {/* Square Poster */}
         <div className="relative aspect-[4/4.35] overflow-hidden bg-black">
-          <PostArtwork post={post} overrideSrc={overrideSrc} />
+          <PostArtwork post={post} />
         </div>
 
         {/* Dark Instagram Action Bar */}
@@ -274,19 +310,20 @@ function IgCard({ post, overrideSrc, scrollProgress, isMobile = false, idx = 0 }
                 <svg
                   className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-vermilion fill-vermilion group-hover:scale-125 group-active:scale-135 transition-transform duration-300"
                   viewBox="0 0 24 24"
+                  aria-hidden="true"
                 >
                   <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                 </svg>
                 {post.likes}
               </span>
               <span className="inline-flex items-center gap-1 text-white/65">
-                <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                 </svg>
                 {post.comments}
               </span>
             </div>
-            <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white/60" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+            <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white/60" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
             </svg>
           </div>
@@ -300,7 +337,7 @@ function IgCard({ post, overrideSrc, scrollProgress, isMobile = false, idx = 0 }
   );
 }
 
-export default function SocialCircleSection({ photoOverrides }) {
+export default function SocialCircleSection() {
   const sectionRef = useRef(null);
   const { scrollYProgress: rawScroll } = useScroll({
     target: sectionRef,
@@ -311,10 +348,6 @@ export default function SocialCircleSection({ photoOverrides }) {
     damping: 26,
     restDelta: 0.001,
   });
-
-  // Opposite vertical counter-parallax between the two mobile bento columns
-  const leftColY = useTransform(smoothScroll, [0, 1], [18, -14]);
-  const rightColY = useTransform(smoothScroll, [0, 1], [-10, 20]);
 
   return (
     <section
@@ -379,58 +412,101 @@ export default function SocialCircleSection({ photoOverrides }) {
             <IgCard
               key={post.id}
               post={post}
-              overrideSrc={photoOverrides[post.id] || ''}
               scrollProgress={smoothScroll}
             />
           ))}
         </div>
 
-        {/* Mobile/Tablet: Staggered 2×2 Vertical Bento Grid (all 4 posts visible, zero swipe!) */}
+        {/* Mobile/Tablet: Sleek Smartphone Mockup housing all 4 Instagram Posts */}
         <div className="lg:hidden w-full max-w-[460px] mx-auto pt-2 pb-6">
-          <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-ink-muted mb-4 px-0.5">
-            <span>Latest from @aarna.vbit</span>
-            <span>4 Recent Posts</span>
-          </div>
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 items-start">
-            <motion.div
-              style={{ y: leftColY }}
-              className="flex flex-col gap-4 sm:gap-5 min-w-0 will-change-transform"
-            >
-              <IgCard
-                post={IG_POSTS[0]}
-                overrideSrc={photoOverrides[IG_POSTS[0].id] || ''}
-                scrollProgress={smoothScroll}
-                isMobile
-                idx={0}
-              />
-              <IgCard
-                post={IG_POSTS[2]}
-                overrideSrc={photoOverrides[IG_POSTS[2].id] || ''}
-                scrollProgress={smoothScroll}
-                isMobile
-                idx={2}
-              />
-            </motion.div>
+          <div className="relative max-w-[368px] mx-auto">
+            {/* Hardware Side Buttons */}
+            <span aria-hidden="true" className="hidden sm:block absolute -left-[3px] top-24 w-[3px] h-7 rounded-l bg-[#2c2c32]" />
+            <span aria-hidden="true" className="hidden sm:block absolute -left-[3px] top-36 w-[3px] h-11 rounded-l bg-[#2c2c32]" />
+            <span aria-hidden="true" className="hidden sm:block absolute -right-[3px] top-28 w-[3px] h-14 rounded-r bg-[#2c2c32]" />
 
-            <motion.div
-              style={{ y: rightColY }}
-              className="flex flex-col gap-4 sm:gap-5 mt-6 sm:mt-8 min-w-0 will-change-transform"
-            >
-              <IgCard
-                post={IG_POSTS[1]}
-                overrideSrc={photoOverrides[IG_POSTS[1].id] || ''}
-                scrollProgress={smoothScroll}
-                isMobile
-                idx={1}
-              />
-              <IgCard
-                post={IG_POSTS[3]}
-                overrideSrc={photoOverrides[IG_POSTS[3].id] || ''}
-                scrollProgress={smoothScroll}
-                isMobile
-                idx={3}
-              />
-            </motion.div>
+            {/* Outer Phone Bezel */}
+            <div className="rounded-[40px] bg-[#16161A] p-[9px] border border-ink/25 shadow-[0_28px_64px_rgba(14,14,16,0.28)]">
+              {/* Inner Phone Screen */}
+              <div className="rounded-[32px] bg-[#0B0B0E] text-white overflow-hidden border border-white/10">
+                {/* Phone Status Bar + Dynamic Island */}
+                <div className="px-5 pt-2.5 pb-2 flex items-center justify-between text-[10px] font-semibold text-white/85">
+                  <span className="tabular-nums">9:41</span>
+                  <span
+                    aria-hidden="true"
+                    className="w-20 h-[18px] rounded-full bg-black border border-white/10 flex items-center justify-end pr-2"
+                  >
+                    <span className="w-2 h-2 rounded-full bg-[#1a2b4a] ring-1 ring-white/15" />
+                  </span>
+                  <div className="flex items-center gap-1.5" aria-hidden="true">
+                    <svg className="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M2 18h2v-4H2v4zm5 0h2v-7H7v7zm5 0h2V7h-2v11zm5 0h2V3h-2v15z" />
+                    </svg>
+                    <svg className="w-4 h-3" viewBox="0 0 28 14" fill="none" stroke="currentColor" strokeWidth="1.8">
+                      <rect x="1" y="2" width="22" height="10" rx="2.5" />
+                      <rect x="3.5" y="4.5" width="15" height="5" rx="1" fill="currentColor" stroke="none" />
+                      <path d="M25 5v4" strokeLinecap="round" />
+                    </svg>
+                  </div>
+                </div>
+
+                {/* Instagram App Header Inside Phone */}
+                <div className="px-3.5 py-2 border-y border-white/10 flex items-center justify-between gap-2 bg-[#111115]">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="w-7 h-7 rounded-full p-[1.5px] bg-gradient-to-tr from-[#D4FF3F] via-vermilion to-cobalt shrink-0">
+                      <span className="w-full h-full rounded-full bg-[#0B0B0E] flex items-center justify-center text-[10px] font-black text-white">
+                        A
+                      </span>
+                    </span>
+                    <div className="min-w-0 leading-tight">
+                      <p className="text-[11px] font-bold text-white truncate">@aarna.vbit</p>
+                      <p className="text-[9px] text-white/55 truncate">VBIT Creative Studio</p>
+                    </div>
+                  </div>
+                  <a
+                    href={SOCIAL_LINKS.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 px-2.5 py-1 rounded-full bg-[#D4FF3F] text-ink text-[9px] font-extrabold uppercase tracking-[0.08em]"
+                  >
+                    Follow
+                  </a>
+                </div>
+
+                {/* 4 Instagram Posts Feed Grid Inside Phone Screen */}
+                <div className="p-2.5 grid grid-cols-2 gap-2.5 bg-[#0B0B0E]">
+                  {IG_POSTS.map((post) => (
+                    <IgCard
+                      key={`phone-${post.id}`}
+                      post={post}
+                      scrollProgress={smoothScroll}
+                      isMobile
+                    />
+                  ))}
+                </div>
+
+                {/* Phone App Bottom Bar + Home Indicator */}
+                <div className="px-5 pt-2 pb-2.5 border-t border-white/10 bg-[#111115]">
+                  <div className="flex items-center justify-between text-white/60" aria-hidden="true">
+                    <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+                    </svg>
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="m20 20-3.5-3.5" />
+                    </svg>
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                      <rect x="3" y="3" width="18" height="18" rx="4" />
+                      <path d="M12 8v8M8 12h8" />
+                    </svg>
+                    <span className="w-4 h-4 rounded-full bg-gradient-to-tr from-[#D4FF3F] via-vermilion to-cobalt inline-block" />
+                  </div>
+                  <div className="mt-2.5 flex justify-center" aria-hidden="true">
+                    <span className="w-24 h-1 rounded-full bg-white/30" />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
