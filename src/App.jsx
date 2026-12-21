@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
-import { initialGalleryItems } from './data/aarnaData';
+import { galleryPhotos } from './data/galleryPhotos';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomePage from './pages/home/HomePage';
@@ -36,7 +36,7 @@ export default function App() {
   const [highlightedWingId, setHighlightedWingId] = useState(null);
 
   const [photoOverrides, setPhotoOverrides] = useState({});
-  const [galleryItems, setGalleryItems] = useState(initialGalleryItems);
+  const [galleryItems, setGalleryItems] = useState(galleryPhotos);
   const [activeModal, setActiveModal] = useState(null);
   const [introReady, setIntroReady] = useState(false);
   const [toast, setToast] = useState({ message: 'Updated ✓', visible: false });
