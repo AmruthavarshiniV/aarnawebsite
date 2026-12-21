@@ -1,60 +1,19 @@
-import { wingsData } from './aarnaData';
+// Original member photos served from public/present_ternure26-27/.
+// src/data/aarnaData.js and all other pages remain untouched.
+const tenurePhoto = (filename) => `/present_ternure26-27/${encodeURIComponent(filename)}`;
 
-// Read-only helper pulling existing real member names, bios, and photo URLs
-// from wingsData WITHOUT modifying src/data/aarnaData.js or any other page.
-const getWing = (id) => wingsData.find((w) => w.id === id);
-
-const fromWingLead = (wingId, overrideRole, seqId, overrideBio) => {
-  const w = getWing(wingId);
-  const p = w?.lead;
-  return {
-    id: seqId,
-    name: p?.name || '',
-    role: overrideRole,
-    photoUrl: p?.img || '',
-    bio: overrideBio || p?.bio || '',
-    legacyPhotoKey: p ? `id-photo-${wingId}-lead` : null,
-  };
-};
-
-const fromWingCoLead = (wingId, overrideRole, seqId, overrideBio) => {
-  const w = getWing(wingId);
-  const p = w?.coLead;
-  return {
-    id: seqId,
-    name: p?.name || '',
-    role: overrideRole,
-    photoUrl: p?.img || '',
-    bio: overrideBio || p?.bio || '',
-    legacyPhotoKey: p ? `id-photo-${wingId}-colead` : null,
-  };
-};
-
-const fromWingMember = (wingId, memberIdx, overrideRole, seqId) => {
-  const w = getWing(wingId);
-  const p = w?.members?.[memberIdx];
-  return {
-    id: seqId,
-    name: p?.name || '',
-    role: overrideRole,
-    photoUrl: p?.img || '',
-    bio: p?.role ? `${p.role} in the ${w.name}.` : `Member of the ${w?.name || 'AARNA'} wing.`,
-    legacyPhotoKey: null,
-  };
-};
-
-const emptySlot = (seqId, role, bio = '') => ({
+const memberSlot = (seqId, name, role, filename, bio, legacyPhotoKey = null) => ({
   id: seqId,
-  name: '',
+  name,
   role,
-  photoUrl: '',
+  photoUrl: filename ? tenurePhoto(filename) : '',
   bio,
-  legacyPhotoKey: null,
+  legacyPhotoKey,
 });
 
 // 10 Sections • 46 Members Total (#001 – #046)
 // Headcounts: 1 + 3 + 6 + 6 + 5 + 4 + 6 + 6 + 4 + 5 = 46
-// Drop real names and photo URLs into any slot below (empty photoUrl renders a clean silhouette frame).
+// Empty filename renders the clean silhouette frame until the photo is added.
 export const teamSectionsData = [
   {
     id: 'faculty',
@@ -68,9 +27,11 @@ export const teamSectionsData = [
     portfolioId: null,
     singleCentered: true,
     members: [
-      emptySlot(
+      memberSlot(
         'MEMBER #001',
+        'K. Keerthana',
         'Faculty Coordinator',
+        'K. Keerthana - Faculty Coordinator.jpg',
         'Guides AARNA’s vision, campus initiatives, and student-led creative studio mentorship.'
       ),
     ],
@@ -86,19 +47,29 @@ export const teamSectionsData = [
     rightLinkType: 'portfolio',
     portfolioId: 'core',
     members: [
-      fromWingLead(
-        'core',
-        'Chairperson',
+      memberSlot(
         'MEMBER #002',
-        'Leads AARNA’s overall vision, cross-wing collaboration, and studio culture.'
+        'G Prashanth',
+        'Chairperson',
+        'G. Prashanth - Chair Person.jpeg',
+        'Leads AARNA’s overall vision, cross-wing collaboration, and studio culture.',
+        'id-photo-core-lead'
       ),
-      fromWingCoLead(
-        'core',
-        'Vice Chairperson',
+      memberSlot(
         'MEMBER #003',
-        'Drives club operations, onboarding, and wing-wide creative initiatives.'
+        'V Manish Chary',
+        'Vice Chairperson',
+        'manish chary- vice chair.png',
+        'Drives club operations, onboarding, and wing-wide creative initiatives.',
+        'id-photo-core-colead'
       ),
-      fromWingMember('core', 0, 'Secretary', 'MEMBER #004'),
+      memberSlot(
+        'MEMBER #004',
+        'G Karthikeya',
+        'Secretary',
+        'Karthikeya-secretary.jpeg',
+        'Secretary in the Core Team.'
+      ),
     ],
   },
   {
@@ -112,12 +83,50 @@ export const teamSectionsData = [
     rightLinkType: 'portfolio',
     portfolioId: 'design',
     members: [
-      fromWingLead('design', 'Designing Lead', 'MEMBER #005'),
-      fromWingCoLead('design', 'Designing Co-Lead', 'MEMBER #006'),
-      fromWingMember('design', 0, 'OC Member', 'MEMBER #007'),
-      fromWingMember('design', 1, 'OC Member', 'MEMBER #008'),
-      fromWingMember('design', 2, 'OC Member', 'MEMBER #009'),
-      fromWingMember('design', 3, 'OC Member', 'MEMBER #010'),
+      memberSlot(
+        'MEMBER #005',
+        'D Ravi Teja',
+        'Designing Lead',
+        'Ravi Teja Designing Lead.jpeg',
+        'Leads visual direction, brand systems, and studio design initiatives.',
+        'id-photo-design-lead'
+      ),
+      memberSlot(
+        'MEMBER #006',
+        'E Likkitha',
+        'Designing Co-Lead',
+        'likkitha Designing Co-Lead.jpeg',
+        'Supports design critique, poster art direction, and wing coordination.',
+        'id-photo-design-colead'
+      ),
+      memberSlot(
+        'MEMBER #007',
+        'Dharma Vardhan',
+        'Designing Coordinator',
+        'Dharma Vardhan-Designing coordinator.jpeg',
+        'Coordinator in the Designing Team.'
+      ),
+      memberSlot(
+        'MEMBER #008',
+        'K. Meghana',
+        'OC Member',
+        'meghana designing oc.jpeg',
+        'Organizing committee member in the Designing Team.'
+      ),
+      memberSlot(
+        'MEMBER #009',
+        'Sai Jesvanth',
+        'OC Member',
+        'SaiJesvanth-Designing.jpeg',
+        'Organizing committee member in the Designing Team.'
+      ),
+      memberSlot(
+        'MEMBER #010',
+        'Sathwik E',
+        'OC Member',
+        'Sathwik_Design.png',
+        'Organizing committee member in the Designing Team.'
+      ),
     ],
   },
   {
@@ -131,12 +140,50 @@ export const teamSectionsData = [
     rightLinkType: 'portfolio',
     portfolioId: 'documentation',
     members: [
-      fromWingLead('documentation', 'Documentation Lead', 'MEMBER #011'),
-      fromWingCoLead('documentation', 'Documentation Co-Lead', 'MEMBER #012'),
-      fromWingMember('documentation', 0, 'OC Member', 'MEMBER #013'),
-      fromWingMember('documentation', 1, 'OC Member', 'MEMBER #014'),
-      fromWingMember('documentation', 2, 'OC Member', 'MEMBER #015'),
-      fromWingMember('documentation', 3, 'OC Member', 'MEMBER #016'),
+      memberSlot(
+        'MEMBER #011',
+        'D Naveen Raj',
+        'Documentation Lead',
+        'naveen-documentation lead.jpeg',
+        'Leads AARNA’s project archives, sprint logs, and editorial documentation.',
+        'id-photo-documentation-lead'
+      ),
+      memberSlot(
+        'MEMBER #012',
+        'Deekshitha',
+        'Documentation Co-Lead',
+        'Deekshitha - Documentation Co lead.jpg',
+        'Coordinates structured documentation workflows, notes, and club reports.',
+        'id-photo-documentation-colead'
+      ),
+      memberSlot(
+        'MEMBER #013',
+        'Darshan D',
+        'OC Member',
+        'Darshan-Documentation.jpg',
+        'Organizing committee member in the Documentation Team.'
+      ),
+      memberSlot(
+        'MEMBER #014',
+        'J. Abhinav',
+        'OC Member',
+        'J_Abhinav-Documentation.jpg',
+        'Organizing committee member in the Documentation Team.'
+      ),
+      memberSlot(
+        'MEMBER #015',
+        'Pallavi',
+        'OC Member',
+        'Pallavi-Documentation.jpg',
+        'Organizing committee member in the Documentation Team.'
+      ),
+      memberSlot(
+        'MEMBER #016',
+        'Sharanya Baranwal',
+        'OC Member',
+        'Sharanya Baranwal - Documentation.png',
+        'Organizing committee member in the Documentation Team.'
+      ),
     ],
   },
   {
@@ -150,11 +197,43 @@ export const teamSectionsData = [
     rightLinkType: 'portfolio',
     portfolioId: 'smp',
     members: [
-      fromWingLead('smp', 'SMP Lead', 'MEMBER #017'),
-      fromWingCoLead('smp', 'SMP Co-Lead', 'MEMBER #018'),
-      fromWingMember('smp', 0, 'OC Member', 'MEMBER #019'),
-      fromWingMember('smp', 1, 'OC Member', 'MEMBER #020'),
-      fromWingMember('smp', 2, 'OC Member', 'MEMBER #021'),
+      memberSlot(
+        'MEMBER #017',
+        'B Rejoy',
+        'SMP Lead',
+        'rejoy .jpeg',
+        'Leads AARNA’s social storytelling, reel direction, and digital community growth.',
+        'id-photo-smp-lead'
+      ),
+      memberSlot(
+        'MEMBER #018',
+        'A Kalyan',
+        'SMP Co-Lead',
+        'A.KALYAN - SMP CO-LEAD.jpg',
+        'Coordinates event reels, social media trends, and audience engagement.',
+        'id-photo-smp-colead'
+      ),
+      memberSlot(
+        'MEMBER #019',
+        'Alekhya Ankani',
+        'OC Member',
+        'Alekhya Ankani_SMP.jpg',
+        'Organizing committee member in the SMP Team.'
+      ),
+      memberSlot(
+        'MEMBER #020',
+        'Isaac Tony',
+        'OC Member',
+        'Isaac-SMP.jpg',
+        'Organizing committee member in the SMP Team.'
+      ),
+      memberSlot(
+        'MEMBER #021',
+        'Sisera',
+        'OC Member',
+        'Sisera - SMP.jpg',
+        'Organizing committee member in the SMP Team.'
+      ),
     ],
   },
   {
@@ -168,18 +247,34 @@ export const teamSectionsData = [
     rightLinkType: 'portfolio',
     portfolioId: null,
     members: [
-      emptySlot(
+      memberSlot(
         'MEMBER #022',
+        'K Kruthi',
         'Sponsorship Lead',
+        'Kruthi-sponsershiplead.jpeg',
         'Leads sponsor outreach, brand partnerships, and funding initiatives for AARNA.'
       ),
-      emptySlot(
+      memberSlot(
         'MEMBER #023',
+        'K Jyothsna',
         'Sponsorship Co-Lead',
+        'Jyothsna_ Sponsorship.jpg',
         'Supports sponsorship decks, partner relations, and event collaborations.'
       ),
-      emptySlot('MEMBER #024', 'OC Member', 'Organizing committee member in the Sponsorship Team.'),
-      emptySlot('MEMBER #025', 'OC Member', 'Organizing committee member in the Sponsorship Team.'),
+      memberSlot(
+        'MEMBER #024',
+        'Mithun Teja',
+        'OC Member',
+        'Mithun teja(sponsorship).jpg',
+        'Organizing committee member in the Sponsorship Team.'
+      ),
+      memberSlot(
+        'MEMBER #025',
+        'Rohan',
+        'OC Member',
+        'Rohan-Sponsorship-oc.jpeg',
+        'Organizing committee member in the Sponsorship Team.'
+      ),
     ],
   },
   {
@@ -193,12 +288,50 @@ export const teamSectionsData = [
     rightLinkType: 'portfolio',
     portfolioId: 'hospitality',
     members: [
-      fromWingLead('hospitality', 'Hospitality Lead', 'MEMBER #026'),
-      fromWingCoLead('hospitality', 'Hospitality Co-Lead', 'MEMBER #027'),
-      fromWingMember('hospitality', 0, 'OC Member', 'MEMBER #028'),
-      fromWingMember('hospitality', 1, 'OC Member', 'MEMBER #029'),
-      fromWingMember('hospitality', 2, 'OC Member', 'MEMBER #030'),
-      fromWingMember('hospitality', 3, 'OC Member', 'MEMBER #031'),
+      memberSlot(
+        'MEMBER #026',
+        'Varsha Priya',
+        'Hospitality Lead',
+        'Varsha Priya Hospitality Lead.jpeg',
+        'Ensures every guest speaker, mentor, and student feels welcomed at AARNA events.',
+        'id-photo-hospitality-lead'
+      ),
+      memberSlot(
+        'MEMBER #027',
+        'Kripa Patel',
+        'Hospitality Co-Lead',
+        'Kripa Patel - Hospitality Co-Lead.jpg',
+        'Manages venue setups, check-in desks, and sprint day logistics across campus.',
+        'id-photo-hospitality-colead'
+      ),
+      memberSlot(
+        'MEMBER #028',
+        'Anushka Bhuvakar',
+        'OC Member',
+        'ANUSHKA BHUVAKAR -HOSPITALITY.jpg',
+        'Organizing committee member in the Hospitality Team.'
+      ),
+      memberSlot(
+        'MEMBER #029',
+        'M. Rutvika',
+        'Hospitality Coordinator',
+        'M. Rutvika- Hospitality Coordinator.jpg',
+        'Coordinator in the Hospitality Team.'
+      ),
+      memberSlot(
+        'MEMBER #030',
+        'Navya Sahithi',
+        'OC Member',
+        'NAVYA SAHITHI-HOSPITALITY.jpg',
+        'Organizing committee member in the Hospitality Team.'
+      ),
+      memberSlot(
+        'MEMBER #031',
+        'P. Harsha Teja',
+        'OC Member',
+        'p.harsha Teja -hospatality.png',
+        'Organizing committee member in the Hospitality Team.'
+      ),
     ],
   },
   {
@@ -212,12 +345,50 @@ export const teamSectionsData = [
     rightLinkType: 'portfolio',
     portfolioId: 'marketing',
     members: [
-      fromWingLead('marketing', 'Marketing Lead', 'MEMBER #032'),
-      fromWingCoLead('marketing', 'Marketing Co-Lead', 'MEMBER #033'),
-      fromWingMember('marketing', 0, 'OC Member', 'MEMBER #034'),
-      fromWingMember('marketing', 1, 'OC Member', 'MEMBER #035'),
-      fromWingMember('marketing', 2, 'OC Member', 'MEMBER #036'),
-      fromWingMember('marketing', 3, 'OC Member', 'MEMBER #037'),
+      memberSlot(
+        'MEMBER #032',
+        'Yashaswini',
+        'Marketing Lead',
+        'yashaswini_marketing.jpg',
+        'Architects campus launch campaigns, club collaborations, and outreach narratives.',
+        'id-photo-marketing-lead'
+      ),
+      memberSlot(
+        'MEMBER #033',
+        'Srilaxmi Reddy Gujjula',
+        'Marketing Co-Lead',
+        'srilaxmi reddy gujjula-marketing.jpeg',
+        'Leads external partnerships, alumni outreach, and event promotion sprints.',
+        'id-photo-marketing-colead'
+      ),
+      memberSlot(
+        'MEMBER #034',
+        'Amogh P',
+        'OC Member',
+        'Amogh-Marketing.png',
+        'Organizing committee member in the Marketing Team.'
+      ),
+      memberSlot(
+        'MEMBER #035',
+        'Revathi A',
+        'OC Member',
+        'REVATHI-MARKETING.png',
+        'Organizing committee member in the Marketing Team.'
+      ),
+      memberSlot(
+        'MEMBER #036',
+        'Shruti K',
+        'OC Member',
+        'Shruti - Marketing.jpg',
+        'Organizing committee member in the Marketing Team.'
+      ),
+      memberSlot(
+        'MEMBER #037',
+        'Sreemayi Reddy',
+        'OC Member',
+        'sreemayi reddy - marketing.jpeg',
+        'Organizing committee member in the Marketing Team.'
+      ),
     ],
   },
   {
@@ -231,10 +402,36 @@ export const teamSectionsData = [
     rightLinkType: 'portfolio',
     portfolioId: 'production',
     members: [
-      fromWingLead('production', 'Production Lead', 'MEMBER #038'),
-      fromWingCoLead('production', 'Production Co-Lead', 'MEMBER #039'),
-      fromWingMember('production', 0, 'OC Member', 'MEMBER #040'),
-      fromWingMember('production', 1, 'OC Member', 'MEMBER #041'),
+      memberSlot(
+        'MEMBER #038',
+        'E Pawan',
+        'Production Lead',
+        'pawan.jpeg',
+        'Directs studio shoots, event coverage, and live stage AV production.',
+        'id-photo-production-lead'
+      ),
+      memberSlot(
+        'MEMBER #039',
+        'R Harshith',
+        'Production Co-Lead',
+        'Harshith production.jpeg',
+        'Runs camera crews, lighting setups, audio engineering, and post-production.',
+        'id-photo-production-colead'
+      ),
+      memberSlot(
+        'MEMBER #040',
+        'Ashwin Reddy',
+        'OC Member',
+        'ASHWIN REDDY-PRODUTION.jpg',
+        'Organizing committee member in the Production Team.'
+      ),
+      memberSlot(
+        'MEMBER #041',
+        'Deekshith',
+        'OC Member',
+        'Deekshith Production OC.jpeg',
+        'Organizing committee member in the Production Team.'
+      ),
     ],
   },
   {
@@ -248,11 +445,43 @@ export const teamSectionsData = [
     rightLinkType: 'portfolio',
     portfolioId: 'technical',
     members: [
-      fromWingLead('technical', 'Technical Lead', 'MEMBER #042'),
-      fromWingCoLead('technical', 'Technical Co-Lead', 'MEMBER #043'),
-      fromWingMember('technical', 0, 'OC Member', 'MEMBER #044'),
-      fromWingMember('technical', 1, 'OC Member', 'MEMBER #045'),
-      fromWingMember('technical', 2, 'OC Member', 'MEMBER #046'),
+      memberSlot(
+        'MEMBER #042',
+        'B Shiva Sai',
+        'Technical Lead',
+        'Shiva sai- Technical Lead.jpeg',
+        'Leads web applications, studio tools, and technical mentoring across AARNA.',
+        'id-photo-technical-lead'
+      ),
+      memberSlot(
+        'MEMBER #043',
+        'Naseer',
+        'Technical Co-Lead',
+        'Naseer--colead Techinical.jpg',
+        'Supports frontend architecture, event portals, and developer workflows.',
+        'id-photo-technical-colead'
+      ),
+      memberSlot(
+        'MEMBER #044',
+        'Adhithya M',
+        'OC Member',
+        'Adhithya-Technical.jpg',
+        'Organizing committee member in the Technical Team.'
+      ),
+      memberSlot(
+        'MEMBER #045',
+        'Amruthavarshini Veldi',
+        'OC Member',
+        'Amruthavarshini Veldi_Tech.jpg',
+        'Organizing committee member in the Technical Team.'
+      ),
+      memberSlot(
+        'MEMBER #046',
+        'Karthik M',
+        'OC Member',
+        'karthik-Technical.jpg',
+        'Organizing committee member in the Technical Team.'
+      ),
     ],
   },
 ];

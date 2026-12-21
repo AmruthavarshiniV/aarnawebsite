@@ -359,7 +359,7 @@ export const homeSlidesData = [
 ];
 
 export const teamGroupPhotoDefault =
-  'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=85';
+  `/present_ternure26-27/${encodeURIComponent('team group photo.jpeg')}`;
 
 export const pastEventsData = [
   {
